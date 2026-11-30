@@ -8,9 +8,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Santa Tracker | Smart Beginnings Academy</title>
-  <meta name="description" content="Follow Santa's sleigh around the world on Christmas Eve and see when he'll reach Oswego and Aurora. Brought to you by Smart Beginnings Academy." />
+  <meta name="description" content="Follow Santa's sleigh around the world on Christmas Eve and see when he'll reach Aurora, Naperville, Oswego, Plainfield, Elgin and more. Brought to you by Smart Beginnings Academy." />
   <meta property="og:title" content="Track Santa with Smart Beginnings Academy" />
-  <meta property="og:description" content="Follow Santa's sleigh around the world on Christmas Eve and find out when he'll reach Oswego and Aurora!" />
+  <meta property="og:description" content="Follow Santa's sleigh around the world on Christmas Eve and find out when he'll reach our neighborhood: Aurora, Naperville, Oswego, Plainfield, Elgin and more!" />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://www.smartbeginningsacademy.com/santa-tracker-share.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -116,6 +116,17 @@
     .st-home b { color:#FBEBC2; }
     .st-donetext { font-family:'Cormorant Garamond',Georgia,serif; font-weight:600; font-size:1.7rem; line-height:1.2; margin:0 0 18px; }
     .st-small { font-size:.9rem; color:rgba(251,247,238,.75); line-height:1.6; margin:16px 0 0; }
+    .st-hood { margin-top:22px; border-radius:26px; padding:22px 24px; background:rgba(255,255,255,.05); border:1px solid rgba(233,207,143,.3); }
+    .st-hood-head { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:6px 16px; margin-bottom:16px; }
+    .st-hood-sub { font-family:'Nunito',sans-serif; font-weight:700; font-size:.82rem; color:rgba(251,247,238,.6); }
+    .st-hood-list { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fill,minmax(176px,1fr)); gap:10px; }
+    .st-hood-list li { display:flex; flex-direction:column; gap:3px; padding:12px 14px; border-radius:14px; background:rgba(10,22,40,.45); border:1px solid rgba(233,207,143,.16); transition:transform .4s cubic-bezier(.34,1.56,.64,1), background .3s; }
+    .st-hood-list b { font-family:'Cormorant Garamond',Georgia,serif; font-weight:600; font-size:1.2rem; color:#FBF7EE; line-height:1.15; }
+    .st-hood-list span { font-family:'Nunito',sans-serif; font-weight:700; font-size:.76rem; color:rgba(233,207,143,.8); }
+    .st-hood-list em { font-style:normal; font-family:'Nunito',sans-serif; font-weight:800; font-size:.7rem; letter-spacing:.08em; text-transform:uppercase; color:rgba(251,247,238,.55); }
+    .st-hood-list li.is-now { background:rgba(227,194,122,.18); border-color:#E3C27A; transform:translateY(-2px); }
+    .st-hood-list li.is-now em { color:#FFB3B3; }
+    .st-hood-list li.is-done em { color:#8FE3B5; }
     .st-share { margin-top:26px; display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:14px 18px; }
     .st-share-label { font-family:'Nunito',sans-serif; font-weight:800; font-size:.74rem; letter-spacing:.22em; text-transform:uppercase; color:#E9CF8F; }
     .st-share-btns { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; }
@@ -163,6 +174,10 @@
       #st-map { height:auto; }
       .st-count b { font-size:2rem; }
       .st-facts { grid-template-columns:1fr; }
+      .st-hood { padding:18px 14px; }
+      .st-hood-list { grid-template-columns:1fr 1fr; gap:8px; }
+      .st-hood-list li { padding:10px 11px; }
+      .st-hood-list b { font-size:1.05rem; }
     }
     @media (prefers-reduced-motion: reduce) { .st-snow { display:none; } .st-dot, .st-santa-glow { animation:none; } }
   </style>
@@ -264,7 +279,7 @@
       <div class="st-head">
         <div class="st-eyebrow">Smart Beginnings Academy presents</div>
         <h1 class="st-h1">The Santa <em>Tracker</em></h1>
-        <p class="st-lead">Follow Santa's sleigh around the world on Christmas Eve, and find out when he'll reach Oswego and Aurora.</p>
+        <p class="st-lead">Follow Santa's sleigh around the world on Christmas Eve, and find out when he'll reach Aurora, Naperville, Oswego, Plainfield, Elgin, and all the towns our families call home.</p>
         <div class="st-mode" id="st-mode"><span class="st-dot"></span><span id="st-mode-text">Countdown to takeoff</span></div>
       </div>
 
@@ -300,7 +315,7 @@
           <div class="st-view" id="st-live" hidden>
             <div class="st-stat"><span class="st-kicker">Next stop</span><b id="st-next">—</b><small id="st-next-eta"></small></div>
             <div class="st-stat"><span class="st-kicker">Presents delivered</span><b class="st-big" id="st-presents">0</b></div>
-            <div class="st-stat st-home"><span class="st-kicker">Oswego &amp; Aurora</span><b id="st-home">—</b><small id="st-home-sub"></small></div>
+            <div class="st-stat st-home"><span class="st-kicker">Our neighborhood</span><b id="st-home">—</b><small id="st-home-sub"></small></div>
           </div>
           <!-- After the journey -->
           <div class="st-view" id="st-done" hidden>
@@ -310,6 +325,14 @@
             <p class="st-small">Merry Christmas from all of us at Smart Beginnings Academy.</p>
           </div>
         </aside>
+      </div>
+
+      <div class="st-hood">
+        <div class="st-hood-head">
+          <span class="st-kicker" style="margin:0;">Santa's stops in our neighborhood</span>
+          <span class="st-hood-sub">Christmas Eve, around midnight (Central time)</span>
+        </div>
+        <ul class="st-hood-list" id="st-hood-list"></ul>
       </div>
 
       <div class="st-share">
@@ -449,7 +472,7 @@ var SLEIGH = '<g fill="url(#xmGoldS)" stroke="url(#xmGoldS)" stroke-linecap="rou
   var XMAS = Date.UTC(2026, 11, 25, 0, 0, 0);
   var DEPART = Date.UTC(2026, 11, 24, 10, 0, 0);   // leaves the North Pole (4 AM Central, Dec 24)
   var FINISH = Date.UTC(2026, 11, 25, 11, 0, 0);   // back home (5 AM Central, Dec 25)
-  var HOME = { n:'Oswego & Aurora, Illinois', lat:41.72, lon:-88.33 };
+  var HOME = { n:'Our neighborhood', lat:41.80, lon:-88.30 };
   var STOPS = [
     ['Auckland, New Zealand',-36.85,174.76,13,0],['Suva, Fiji',-18.14,178.44,12,0],
     ['Sydney, Australia',-33.87,151.21,11,0],['Melbourne, Australia',-37.81,144.96,11,25],
@@ -466,15 +489,20 @@ var SLEIGH = '<g fill="url(#xmGoldS)" stroke="url(#xmGoldS)" stroke-linecap="rou
     ['Rio de Janeiro, Brazil',-22.91,-43.17,-3,0],['Buenos Aires, Argentina',-34.60,-58.38,-3,30],
     ['Halifax, Canada',44.65,-63.57,-4,0],
     ['New York City',40.71,-74.00,-5,0],['Toronto, Canada',43.65,-79.38,-5,30],
-    ['Chicago, Illinois',41.88,-87.63,-6,0],['Aurora, Illinois',41.76,-88.32,-6,8],['Oswego, Illinois',41.68,-88.35,-6,14],['Mexico City, Mexico',19.43,-99.13,-6,40],
+    ['Chicago, Illinois',41.88,-87.63,-6,0],
+    ['Elgin',42.035,-88.283,-6,3,1],['St. Charles',41.914,-88.309,-6,5,1],['Geneva',41.887,-88.305,-6,7,1],['West Chicago',41.885,-88.204,-6,9,1],
+    ['Batavia',41.850,-88.312,-6,11,1],['North Aurora',41.806,-88.327,-6,13,1],['Sugar Grove',41.761,-88.444,-6,15,1],['Aurora',41.760,-88.320,-6,17,1],
+    ['Naperville',41.786,-88.147,-6,19,1],['Plainfield',41.627,-88.204,-6,21,1],['Oswego',41.683,-88.351,-6,23,1],['Montgomery',41.731,-88.346,-6,25,1],['Yorkville',41.641,-88.447,-6,27,1],
+    ['Mexico City, Mexico',19.43,-99.13,-6,40],
     ['Denver, Colorado',39.74,-104.99,-7,0],
     ['Los Angeles, California',34.05,-118.24,-8,0],
     ['Anchorage, Alaska',61.22,-149.90,-9,0],
     ['Honolulu, Hawaii',21.31,-157.86,-10,0]
-  ].map(function(s){ return { n:s[0], lat:s[1], lon:s[2], t: XMAS - s[3]*3600e3 + s[4]*60e3 }; });
+  ].map(function(s){ return { n:s[5] ? s[0] + ', Illinois' : s[0], town:s[5] ? s[0] : null, lat:s[1], lon:s[2], t: XMAS - s[3]*3600e3 + s[4]*60e3 }; });
   var POLE = { n:'the North Pole', lat:89, lon:0 };
   var PTS = [ { n:POLE.n, lat:POLE.lat, lon:POLE.lon, t:DEPART } ].concat(STOPS, [ { n:POLE.n, lat:POLE.lat, lon:POLE.lon, t:FINISH } ]);
-  var HOME_T = STOPS.filter(function(s){ return s.n.indexOf('Aurora') === 0; })[0].t;
+  var LOCAL = STOPS.filter(function(s){ return s.town; });
+  var HOME_T = LOCAL[0].t, HOME_END = LOCAL[LOCAL.length - 1].t;
   var TOTAL_PRESENTS = 2600000000;
 
   /* clock: real time, or a preview */
@@ -533,7 +561,7 @@ var SLEIGH = '<g fill="url(#xmGoldS)" stroke="url(#xmGoldS)" stroke-linecap="rou
       $('st-next-eta').textContent = 'Arriving in about ' + dur(loc.next.t - t);
       $('st-presents').textContent = Math.round(TOTAL_PRESENTS * clamp((t - DEPART) / (FINISH - DEPART - 3600e3))).toLocaleString('en-US');
       if (t < HOME_T - 10 * 60e3) { $('st-home').textContent = 'Santa arrives in ' + dur(HOME_T - t); $('st-home-sub').textContent = 'Around midnight. Time for bed soon!'; }
-      else if (t < HOME_T + 25 * 60e3) { $('st-home').textContent = 'Santa is here now!'; $('st-home-sub').textContent = 'Quick, close your eyes and go to sleep!'; }
+      else if (t < HOME_END + 3 * 60e3) { $('st-home').textContent = 'Santa is here now!'; $('st-home-sub').textContent = 'Quick, close your eyes and go to sleep!'; }
       else { $('st-home').textContent = 'Santa has visited!'; $('st-home-sub').textContent = 'Sweet dreams, Smart Beginnings families.'; }
     }
   }
@@ -556,7 +584,7 @@ var SLEIGH = '<g fill="url(#xmGoldS)" stroke="url(#xmGoldS)" stroke-linecap="rou
     STOPS.forEach(function(s){ var p = proj([s.lon, s.lat]); stopEls.push(el('circle', { cx:p[0], cy:p[1], r:2.6, class:'st-stop' })); });
     var hp = proj([HOME.lon, HOME.lat]), hg = el('g', { class:'st-homepin' });
     el('circle', { cx:hp[0], cy:hp[1], r:6 }, hg);
-    var ht = el('text', { x:hp[0] + 10, y:hp[1] - 10 }, hg); ht.textContent = 'Oswego & Aurora';
+    var ht = el('text', { x:hp[0] + 10, y:hp[1] - 10 }, hg); ht.textContent = 'Our neighborhood';
     var pp = proj([0, 86]), pg = el('g', { class:'st-pole' });
     var pt = el('text', { x:pp[0], y:pp[1] + 16, 'text-anchor':'middle' }, pg); pt.textContent = '★ North Pole';
     santaG = el('g', {});
@@ -576,9 +604,23 @@ var SLEIGH = '<g fill="url(#xmGoldS)" stroke="url(#xmGoldS)" stroke-linecap="rou
     santaG.setAttribute('transform', 'translate(' + p[0].toFixed(1) + ',' + p[1].toFixed(1) + ')');
   }
 
+  var hood = $('st-hood-list'), hoodEls = [];
+  LOCAL.forEach(function(s){
+    var li = document.createElement('li'), c = new Date(s.t - 6 * 3600e3), m = c.getUTCMinutes();
+    li.innerHTML = '<b>' + s.town + '</b><span>About 12:' + pad(m) + ' AM</span><em>Coming soon</em>';
+    hood.appendChild(li); hoodEls.push(li);
+  });
+  function renderHood(t){
+    LOCAL.forEach(function(s, k){
+      var li = hoodEls[k], st = li.querySelector('em'), live = t >= DEPART && t < FINISH;
+      var nowHere = t >= s.t - 60e3 && t < s.t + 2 * 60e3, done = t >= s.t + 2 * 60e3 && t < FINISH + 7 * 86400e3;
+      li.classList.toggle('is-now', nowHere); li.classList.toggle('is-done', done && !nowHere);
+      st.textContent = nowHere ? 'Santa is here now!' : done ? 'Visited ✓' : live ? 'In ' + dur(s.t - t) : 'Coming soon';
+    });
+  }
   function tick(){
     var t = now(), loc = locate(t);
-    renderPanel(t, loc); routeTo(t, loc);
+    renderPanel(t, loc); routeTo(t, loc); renderHood(t);
   }
 
   /* snow */
