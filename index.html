@@ -848,7 +848,7 @@
   </template>
   <script>
     (function(){
-      if (Date.now() >= Date.UTC(2026, 10, 30, 6, 0, 0)) return;
+      return; /* Thanksgiving hero retired early (Nov 29): the December hero below is live now. */
       var std = document.getElementById('hero-standard');
       var tpl = document.getElementById('tk-hero-tpl');
       if (std && tpl) std.replaceWith(tpl.content.cloneNode(true));
@@ -862,7 +862,7 @@
       setInterval(function(){ slides[i].classList.remove('is-active'); i = (i + 1) % slides.length; slides[i].classList.add('is-active'); }, 6500);
     })();
   </script>
-  <!-- ▓▓▓ SEASONAL: December holiday hero — replaces the standard hero from Nov 30, 2026 12:00 AM through Dec 31, 2026 (Central). Safe to delete this template + the two scripts below after Jan 1, 2027. ▓▓▓ -->
+  <!-- ▓▓▓ SEASONAL: December holiday hero — live now through Dec 31, 2026 (Central). Safe to delete this template + the two scripts below after Jan 1, 2027. ▓▓▓ -->
   <template id="xm-hero-tpl">
   <!-- ▓▓▓ HERO — DECEMBER / HOLIDAY EDITION (Santa, tree, photo ornament + countdown) ▓▓▓ -->
   <section id="hero-standard" class="xm-hero">
@@ -1173,7 +1173,7 @@
   <script>
     (function(){
       var now = Date.now();
-      if (now < Date.UTC(2026, 10, 30, 6, 0, 0) || now >= Date.UTC(2027, 0, 1, 6, 0, 0)) return;
+      if (now >= Date.UTC(2027, 0, 1, 6, 0, 0)) return;
       var std = document.getElementById('hero-standard');
       var tpl = document.getElementById('xm-hero-tpl');
       if (std && tpl) std.replaceWith(tpl.content.cloneNode(true));
