@@ -1014,6 +1014,12 @@
       .xm-hero .v4-unit small { color:rgba(233,207,143,.75); }
       .xm-hero .v4-merry { color:#FBF7EE; }
       @media (max-width:639px) { .xm-hero .v4-count { padding:14px 10px 12px; } .xm-hero .v4-unit { min-width:0; padding:0 9px; } }
+      .xm-hero .xm-track { display:inline-flex; align-items:center; gap:8px; margin-top:4px; padding-top:12px; border-top:1px solid rgba(233,207,143,.22); font-family:'Nunito',sans-serif; font-weight:800; font-size:.86rem; color:#FBEBC2; text-decoration:none; transition:color .2s; }
+      .xm-hero .xm-track svg { transition:transform .35s cubic-bezier(.34,1.56,.64,1); }
+      .xm-hero .xm-track:hover { color:#fff; }
+      .xm-hero .xm-track:hover svg { transform:translateX(4px); }
+      .xm-hero .xm-track:active svg { transform:translateX(1px); }
+      .xm-hero .xm-track:focus-visible { outline:2px solid #FBEBC2; outline-offset:4px; border-radius:4px; }
     </style>
     <div class="xm-grain" aria-hidden="true"></div>
     <div class="xm-stars" aria-hidden="true"></div>
@@ -1066,6 +1072,7 @@
             <div class="v4-unit"><b data-u="s">00</b><small>Seconds</small></div>
           </div>
           <span class="v4-merry">Merry Christmas from our family to yours.</span>
+          <a class="xm-track" href="santa-tracker.html">Track Santa's journey live <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
         <div class="xm-ctas hero-in hero-in-4">
           <a href="schedule-tour.html" class="xm-btn-gold">Schedule a Tour <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
