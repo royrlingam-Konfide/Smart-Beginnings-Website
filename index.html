@@ -2259,7 +2259,7 @@
   setGalleryGrids();
   window.addEventListener('resize', setGalleryGrids);
 </script>
-<!-- ═══════════════ NOVEMBER 2026 OFFER (floating pill → details panel) — auto-hides Dec 1, 2026 12:00 AM Central ═══════════════ -->
+<!-- ═══════════════ DECEMBER 2026 OFFER (floating pill → details panel) — auto-hides Jan 1, 2027 12:00 AM Central ═══════════════ -->
 <style>
   #nov-offer { position:fixed; right:24px; bottom:24px; z-index:998; font-family:'Open Sans',sans-serif; }
   #nov-offer[hidden] { display:none; }
@@ -2316,23 +2316,23 @@
   <div class="nov-pill">
     <button type="button" class="nov-open-btn" aria-expanded="false" aria-controls="nov-panel">
       <span class="nov-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 010-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 000-5C13 2 12 7 12 7z" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-      <span><span class="nov-eyebrow">November Offer</span><span class="nov-title">One week free when you enroll</span></span>
+      <span><span class="nov-eyebrow">December Offer</span><span class="nov-title">One week free when you enroll</span></span>
       <span class="nov-arrow" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M12 5l7 7-7 7" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
     </button>
-    <button type="button" class="nov-x" aria-label="Dismiss November offer"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
+    <button type="button" class="nov-x" aria-label="Dismiss December offer"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
   </div>
 
   <div class="nov-panel" id="nov-panel" role="dialog" aria-labelledby="nov-panel-title">
     <div class="nov-head">
-      <span class="nov-eyebrow" style="color:#FFC966;">November 2026</span>
-      <h2 id="nov-panel-title">A warm welcome this November</h2>
+      <span class="nov-eyebrow" style="color:#FFC966;">December 2026</span>
+      <h2 id="nov-panel-title">A warm welcome this holiday season</h2>
       <p>Three ways to join, or share, the Smart Beginnings family this month.</p>
       <button type="button" class="nov-close" aria-label="Close offer details"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
     </div>
     <ul class="nov-list">
       <li class="nov-item">
         <span class="nov-badge" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V6a2 2 0 012-2zM9 15l2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        <div><h3><small>New families</small>4th week free</h3><p>Enroll your child in November and, after your first three weeks with us, your fourth week is on us.</p></div>
+        <div><h3><small>New families</small>4th week free</h3><p>Enroll your child in December and, after your first three weeks with us, your fourth week is on us.</p></div>
       </li>
       <li class="nov-item">
         <span class="nov-badge" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
@@ -2345,18 +2345,18 @@
     </ul>
     <div class="nov-foot">
       <a href="schedule-tour.html" class="btn-amber">Schedule a Tour <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-      <p class="nov-fine">Offers apply to enrollments in November 2026. Ask our team for full details.</p>
+      <p class="nov-fine">Offers apply to enrollments in December 2026. Ask our team for full details.</p>
     </div>
   </div>
 </div>
 <script>
-  /* November offer: pill appears after a moment; click opens details. Dismiss hides it for the rest of the visit. Auto-hides Dec 1, 2026 00:00 CST. */
+  /* December offer: pill appears after a moment; click opens details. Dismiss hides it for the rest of the visit. Auto-hides Jan 1, 2027 00:00 CST. */
   (function(){
     var root = document.getElementById('nov-offer');
     if (!root) return;
     var dismissed = false;
-    try { dismissed = sessionStorage.getItem('sbaNovOffer') === 'x'; } catch(e) {}
-    if (Date.now() >= Date.UTC(2026, 11, 1, 6, 0, 0) || dismissed) { root.remove(); return; }
+    try { dismissed = sessionStorage.getItem('sbaDecOffer') === 'x'; } catch(e) {}
+    if (Date.now() >= Date.UTC(2027, 0, 1, 6, 0, 0) || dismissed) { root.remove(); return; }
     var openBtn = root.querySelector('.nov-open-btn'), panel = root.querySelector('.nov-panel'), closeBtn = root.querySelector('.nov-close');
     root.hidden = false;
     setTimeout(function(){ root.classList.add('is-shown'); }, 1800);
@@ -2370,7 +2370,7 @@
     document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && root.classList.contains('is-open')) setOpen(false); });
     document.addEventListener('click', function(e){ if (root.classList.contains('is-open') && !root.contains(e.target)) setOpen(false); });
     root.querySelector('.nov-x').addEventListener('click', function(){
-      try { sessionStorage.setItem('sbaNovOffer', 'x'); } catch(e) {}
+      try { sessionStorage.setItem('sbaDecOffer', 'x'); } catch(e) {}
       root.remove();
     });
   })();
