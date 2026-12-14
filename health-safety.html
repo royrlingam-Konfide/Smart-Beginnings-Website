@@ -78,6 +78,93 @@
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
   <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-6X374GVX6T"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-6X374GVX6T');
+  </script>
+  <script>
+    (function () {
+      var TOUR_FORM_ID = '260975356597071';
+      var leadSent = false;
+
+      function isHomePage() {
+        var path = window.location.pathname || '/';
+        return path === '/' || /\/index\.html$/.test(path);
+      }
+
+      function closestLink(node) {
+        while (node && node !== document) {
+          if (node.tagName === 'A') return node;
+          node = node.parentNode;
+        }
+        return null;
+      }
+
+      function isJotformOrigin(origin) {
+        var host;
+        try {
+          host = new URL(origin).hostname.toLowerCase();
+        } catch (err) {
+          return false;
+        }
+        return host === 'jotform.com' || host.slice(-12) === '.jotform.com'
+          || host === 'jotformeu.com' || host.slice(-14) === '.jotformeu.com'
+          || host === 'jotform.ca' || host.slice(-11) === '.jotform.ca'
+          || host === 'jotform.pro' || host.slice(-12) === '.jotform.pro';
+      }
+
+      document.addEventListener('click', function (event) {
+        var link = closestLink(event.target);
+        if (!link) return;
+        var href = link.getAttribute('href') || '';
+        if (href.slice(0, 4).toLowerCase() === 'tel:') {
+          gtag('event', 'phone_click', { link_url: href, transport_type: 'beacon' });
+          return;
+        }
+        if (!isHomePage()) return;
+        var path = href.split('#')[0].split('?')[0];
+        if (/(^|\/)santa-tracker\.html$/.test(path)) {
+          gtag('event', 'santa_tracker_click', { transport_type: 'beacon' });
+          return;
+        }
+        var locationMatch = path.match(/(^|\/)location-(oswego|kirk|ogden)\.html$/);
+        if (locationMatch) {
+          gtag('event', 'location_click', {
+            location_name: locationMatch[2],
+            transport_type: 'beacon'
+          });
+        }
+      }, true);
+
+      window.addEventListener('message', function (event) {
+        if (leadSent || !isJotformOrigin(event.origin)) return;
+        var data = event.data;
+        if (typeof data === 'string') {
+          if (data.charAt(0) === '{' || data.charAt(0) === '[') {
+            try { data = JSON.parse(data); } catch (err) { return; }
+          } else if (data.indexOf('submission-completed') !== -1) {
+            var pieces = data.split(':');
+            data = { action: 'submission-completed' };
+            if (pieces.length > 1 && /^\d+$/.test(pieces[1])) data.formID = pieces[1];
+          } else {
+            return;
+          }
+        }
+        if (!data || typeof data !== 'object' || data.action !== 'submission-completed') return;
+        var frame = document.getElementById('JotFormIFrame-' + TOUR_FORM_ID);
+        var fromThisForm = !!(frame && event.source && event.source === frame.contentWindow);
+        var formId = data.formID == null ? '' : String(data.formID);
+        if (formId && formId !== TOUR_FORM_ID) return;
+        if (!fromThisForm && formId !== TOUR_FORM_ID) return;
+        leadSent = true;
+        gtag('event', 'generate_lead', { form_name: 'tour_request' });
+      });
+    })();
+  </script>
   <script>
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
   </script>
