@@ -1085,6 +1085,27 @@
         .xm2-scene .xm-card { position:absolute; left:50%; right:auto; bottom:-64px; margin:0; transform:translateX(-50%); width:max-content; }
       }
       @media (prefers-reduced-motion: reduce) { .xm2-wave, .xm2-light, .xm2-starglow { animation:none; } .xm2-pop { transition:none; } }
+      /* Christmas Eve only (.is-eve): the standing Santa is out delivering, so he flies past in his sleigh instead. */
+      .xm2-fly { display:none; position:absolute; left:-38%; top:34%; width:100%; height:auto; z-index:5; overflow:visible; filter:drop-shadow(0 18px 22px rgba(0,0,0,.45)); }
+      .xm-hero.is-eve .xm2-santa { display:none; }
+      .xm-hero.is-eve .xm2-fly { display:block; }
+      .xm2-fly .xf-body { animation:xfBob 3.4s ease-in-out infinite; transform-box:fill-box; transform-origin:50% 50%; }
+      @keyframes xfBob { 0%,100% { transform:translateY(4px) rotate(1.5deg); } 50% { transform:translateY(-10px) rotate(-2.5deg); } }
+      .xm2-fly .xf-deer { animation:xfDeer 1.2s ease-in-out infinite; }
+      .xm2-fly .xf-d2 { animation-delay:-.4s; }
+      @keyframes xfDeer { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-4px); } }
+      .xm2-fly .xf-legs-f, .xm2-fly .xf-legs-b { transform-box:fill-box; animation:xfLegs .6s ease-in-out infinite alternate; }
+      .xm2-fly .xf-legs-f { transform-origin:100% 0%; }
+      .xm2-fly .xf-legs-b { transform-origin:0% 0%; animation-direction:alternate-reverse; }
+      @keyframes xfLegs { from { transform:rotate(-14deg); } to { transform:rotate(12deg); } }
+      .xm2-fly .xf-wave { transform-box:fill-box; transform-origin:85% 90%; animation:xfWave 2.4s ease-in-out infinite; }
+      @keyframes xfWave { 0%,50%,100% { transform:rotate(0); } 12% { transform:rotate(-16deg); } 25% { transform:rotate(6deg); } 38% { transform:rotate(-12deg); } }
+      .xm2-fly .xf-trail circle { transform-box:fill-box; transform-origin:50% 50%; animation:xfSpark 1.8s ease-out infinite; }
+      .xm2-fly .xf-trail circle:nth-child(2n) { animation-delay:-.6s; } .xm2-fly .xf-trail circle:nth-child(3n) { animation-delay:-1.2s; }
+      @keyframes xfSpark { 0% { transform:translate(0,0) scale(1.2); opacity:1; } 100% { transform:translate(26px,14px) scale(.3); opacity:0; } }
+      @media (max-width:1180px) { .xm2-fly { left:-32%; top:38%; width:90%; } }
+      @media (max-width:639px) { .xm2-fly { left:-6%; top:-10%; width:80%; z-index:8; } }
+      @media (prefers-reduced-motion: reduce) { .xm2-fly .xf-body, .xm2-fly .xf-deer, .xm2-fly .xf-legs-f, .xm2-fly .xf-legs-b, .xm2-fly .xf-wave, .xm2-fly .xf-trail circle { animation:none; } }
       .v4-count { display:inline-flex; flex-direction:column; gap:12px; margin-bottom:34px; padding:18px 22px 16px; border-radius:18px; background:rgba(255,255,255,.55);
         border:1px solid rgba(184,144,62,.35); box-shadow:0 1px 0 rgba(255,255,255,.8) inset, 0 20px 40px -24px rgba(110,80,30,.35); }
       .v4-count-label { font-family:'Nunito',sans-serif; font-weight:800; font-size:.66rem; letter-spacing:.26em; text-transform:uppercase; color:#A07A2E; }
@@ -1111,6 +1132,21 @@
       .xm-hero .xm-track:hover svg { transform:translateX(4px); }
       .xm-hero .xm-track:active svg { transform:translateX(1px); }
       .xm-hero .xm-track:focus-visible { outline:2px solid #FBEBC2; outline-offset:4px; border-radius:4px; }
+      /* Christmas Eve: the tracker link becomes a gold LIVE button */
+      .xm-hero .xm-track.is-live { margin-top:8px; padding:11px 18px 11px 14px; border:1px solid rgba(233,207,143,.55); border-radius:999px;
+        background:linear-gradient(180deg,rgba(233,207,143,.2),rgba(233,207,143,.08)); color:#FFF6DE; font-size:.92rem;
+        box-shadow:0 0 0 1px rgba(255,255,255,.04) inset, 0 12px 30px -12px rgba(227,194,122,.55); transition:transform .3s cubic-bezier(.34,1.56,.64,1), color .2s; }
+      .xm-hero .xm-track.is-live:hover { transform:translateY(-2px); }
+      .xm-hero .xm-track.is-live:active { transform:translateY(0) scale(.98); }
+      .xm-hero .xm-track.is-live:focus-visible { border-radius:999px; }
+      .sb-live-tag { display:inline-flex; align-items:center; gap:7px; padding-right:10px; margin-right:2px; border-right:1px solid rgba(233,207,143,.4);
+        font-size:.68rem; letter-spacing:.2em; color:#FF8A80; }
+      .sb-live-dot { position:relative; width:8px; height:8px; border-radius:50%; background:#FF5252; flex-shrink:0; }
+      .sb-live-dot::after { content:''; position:absolute; inset:0; border-radius:50%; background:#FF5252; animation:sbPulse 1.6s cubic-bezier(.2,.7,.3,1) infinite; }
+      @keyframes sbPulse { from { transform:scale(1); opacity:.7; } to { transform:scale(3.2); opacity:0; } }
+      .xm-hero .xm-track .sb-short { display:none; }
+      @media (max-width:479px) { .xm-hero .xm-track .sb-long { display:none; } .xm-hero .xm-track .sb-short { display:inline; } }
+      @media (prefers-reduced-motion: reduce) { .sb-live-dot::after { animation:none; } }
     </style>
     <div class="xm-grain" aria-hidden="true"></div>
     <div class="xm-stars" aria-hidden="true"></div>
@@ -1213,6 +1249,69 @@
           <figure class="xm-slide"><img src="hero-bubbles.jpeg" alt="Teacher and preschoolers blowing bubbles together"></figure>
           <figure class="xm-slide"><img src="hero-magnatiles.jpeg" alt="Teacher and toddlers building with magnetic tiles"></figure>
         </div>
+        <svg class="xm2-fly" viewBox="0 0 520 210" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<linearGradient id="xfFur" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A56E48"/><stop offset="1" stop-color="#7A4A2E"/></linearGradient>
+<linearGradient id="xfGold" x1="0" x2="1"><stop offset="0" stop-color="#FBEBC2"/><stop offset="1" stop-color="#C9A24E"/></linearGradient>
+<linearGradient id="xfSleigh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9283C"/><stop offset=".65" stop-color="#A3162A"/><stop offset="1" stop-color="#6E0C18"/></linearGradient>
+<radialGradient id="xfWhite" cx="40%" cy="35%" r="80%"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".7" stop-color="#F3EFE8"/><stop offset="1" stop-color="#DCD5CA"/></radialGradient>
+<linearGradient id="xfSack" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1F7A55"/><stop offset="1" stop-color="#0E4A33"/></linearGradient>
+</defs>
+<g class="xf-trail">
+  <circle cx="410" cy="150" r="3" fill="#FBEBC2"/><circle cx="432" cy="138" r="2" fill="#E3C27A"/><circle cx="452" cy="156" r="2.6" fill="#FBEBC2"/>
+  <circle cx="470" cy="132" r="1.8" fill="#E3C27A"/><circle cx="488" cy="148" r="2.2" fill="#FBEBC2"/><circle cx="506" cy="128" r="1.6" fill="#E3C27A"/>
+  <circle cx="424" cy="166" r="1.6" fill="#E3C27A"/><circle cx="462" cy="170" r="1.5" fill="#FBEBC2"/>
+</g>
+<g class="xf-body">
+<path d="M236 114 L150 98 M236 120 L46 92" stroke="url(#xfGold)" stroke-width="1.6" fill="none" opacity=".85"/>
+<g transform="translate(110 52)"><g class="xf-deer xf-d2">
+  <g class="xf-legs-b"><path d="M80 58 L98 70 L108 67" stroke="#5E3822" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M86 56 L104 64 L114 60" stroke="#6E4329" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <g class="xf-legs-f"><path d="M42 58 L24 70 L14 67" stroke="#5E3822" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M36 56 L18 62 L9 58" stroke="#6E4329" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <ellipse cx="94" cy="45" rx="6" ry="4" fill="#F3EFE8"/>
+  <ellipse cx="62" cy="52" rx="34" ry="15" fill="url(#xfFur)"/>
+  <ellipse cx="62" cy="59" rx="24" ry="6" fill="#C9A27E" opacity=".75"/>
+  <path d="M36 50 Q24 38 22 24 L35 20 Q38 36 48 44 Z" fill="url(#xfFur)"/>
+  <path d="M26 15 Q22 2 29 -7 M25 5 L17 -1 M29 -3 L36 -8 M32 15 Q36 3 44 -2 M37 5 L44 7" stroke="#E9D7B0" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <ellipse cx="31" cy="14" rx="7" ry="2.8" transform="rotate(-30 31 14)" fill="#7A4A2E"/>
+  <ellipse cx="20" cy="23" rx="13" ry="8.5" transform="rotate(-15 20 23)" fill="url(#xfFur)"/>
+  <ellipse cx="9" cy="27" rx="6.5" ry="5" fill="#B88A63"/><circle cx="4" cy="26" r="2.8" fill="#2A1A14"/>
+  <circle cx="18" cy="19.5" r="1.7" fill="#1B120E"/>
+  <path d="M45 39 Q41 52 47 66" stroke="url(#xfGold)" stroke-width="4" fill="none"/>
+  <circle cx="38" cy="47" r="3.2" fill="url(#xfGold)"/>
+</g></g><g transform="translate(10 44)"><g class="xf-deer xf-d1">
+  <g class="xf-legs-b"><path d="M80 58 L98 70 L108 67" stroke="#5E3822" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M86 56 L104 64 L114 60" stroke="#6E4329" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <g class="xf-legs-f"><path d="M42 58 L24 70 L14 67" stroke="#5E3822" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M36 56 L18 62 L9 58" stroke="#6E4329" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <ellipse cx="94" cy="45" rx="6" ry="4" fill="#F3EFE8"/>
+  <ellipse cx="62" cy="52" rx="34" ry="15" fill="url(#xfFur)"/>
+  <ellipse cx="62" cy="59" rx="24" ry="6" fill="#C9A27E" opacity=".75"/>
+  <path d="M36 50 Q24 38 22 24 L35 20 Q38 36 48 44 Z" fill="url(#xfFur)"/>
+  <path d="M26 15 Q22 2 29 -7 M25 5 L17 -1 M29 -3 L36 -8 M32 15 Q36 3 44 -2 M37 5 L44 7" stroke="#E9D7B0" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <ellipse cx="31" cy="14" rx="7" ry="2.8" transform="rotate(-30 31 14)" fill="#7A4A2E"/>
+  <ellipse cx="20" cy="23" rx="13" ry="8.5" transform="rotate(-15 20 23)" fill="url(#xfFur)"/>
+  <ellipse cx="9" cy="27" rx="6.5" ry="5" fill="#B88A63"/><circle cx="4" cy="26" r="2.8" fill="#2A1A14"/>
+  <circle cx="18" cy="19.5" r="1.7" fill="#1B120E"/>
+  <path d="M45 39 Q41 52 47 66" stroke="url(#xfGold)" stroke-width="4" fill="none"/>
+  <circle cx="38" cy="47" r="3.2" fill="url(#xfGold)"/>
+</g></g>
+<ellipse cx="384" cy="96" rx="26" ry="30" fill="url(#xfSack)"/><path d="M372 70 q12 -6 24 0" stroke="url(#xfGold)" stroke-width="4" fill="none" stroke-linecap="round"/>
+<path d="M292 130 Q290 90 320 82 Q350 90 348 130 Z" fill="url(#xfSleigh)"/>
+<g class="xf-wave">
+  <path d="M302 94 Q286 82 282 58 L268 62 Q274 94 296 108 Z" fill="url(#xfSleigh)"/>
+  <ellipse cx="275" cy="62" rx="9" ry="5" transform="rotate(-15 275 62)" fill="url(#xfWhite)"/><circle cx="272" cy="50" r="8.5" fill="url(#xfWhite)"/>
+</g>
+<circle cx="320" cy="62" r="15" fill="#F5CDB0"/>
+<path d="M303 64 Q300 98 320 108 Q340 98 337 64 Q329 73 320 69 Q311 73 303 64Z" fill="url(#xfWhite)"/>
+<circle cx="311" cy="66" r="3.6" fill="rgba(232,110,110,.45)"/><circle cx="329" cy="66" r="3.6" fill="rgba(232,110,110,.45)"/>
+<path d="M311 59 q3 -3 6 0 M323 59 q3 -3 6 0" stroke="#3A2A22" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+<path d="M320 72 q-7 -5 -15 1 q6 7 15 1 q9 6 15 -1 q-8 -6 -15 -1z" fill="url(#xfWhite)"/><circle cx="320" cy="68" r="3.4" fill="#E9A08A"/>
+<path d="M306 50 Q309 26 330 26 Q348 28 356 44 L348 48 Q341 37 332 39 Q338 45 338 52 Z" fill="url(#xfSleigh)"/>
+<rect x="302" y="47" width="38" height="10" rx="5" fill="url(#xfWhite)"/><circle cx="355" cy="46" r="6" fill="url(#xfWhite)"/>
+<path d="M226 110 Q222 160 260 162 L372 162 Q398 160 402 120 Q404 98 392 92 Q388 124 362 128 L262 128 Q242 128 238 106 Q236 98 228 100 Z" fill="url(#xfSleigh)"/>
+<path d="M228 101 Q238 100 240 112 Q246 128 262 128 L362 128 Q388 124 392 92" stroke="url(#xfGold)" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path d="M300 146 q10 -8 20 0 q10 8 20 0" stroke="url(#xfGold)" stroke-width="2" fill="none" opacity=".8"/>
+<path d="M262 162 L260 180 M340 162 L342 180" stroke="url(#xfGold)" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M394 172 Q392 182 372 182 L238 182 Q216 182 214 168 Q212 154 226 154" stroke="url(#xfGold)" stroke-width="4" fill="none" stroke-linecap="round"/>
+</g>
+</svg>
         <svg class="xm2-santa" viewBox="0 0 220 330" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
 <linearGradient id="x2Coat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9283C"/><stop offset=".6" stop-color="#A3162A"/><stop offset="1" stop-color="#6E0C18"/></linearGradient>
 <linearGradient id="x2CoatS" x1="0" x2="1"><stop offset="0" stop-color="rgba(0,0,0,0)"/><stop offset="1" stop-color="rgba(0,0,0,.28)"/></linearGradient>
@@ -1270,7 +1369,11 @@
   </template>
   <script>
     (function(){
-      var now = Date.now();
+      /* Shared holiday clock. On localhost only, ?at=2026-12-24T19:00:00-06:00 previews another moment. */
+      var at = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && Date.parse(new URLSearchParams(location.search).get('at') || '');
+      var offset = at ? at - Date.now() : 0;
+      window.sbaNow = function(){ return Date.now() + offset; };
+      var now = window.sbaNow();
       if (now >= Date.UTC(2027, 0, 1, 6, 0, 0)) return;
       var std = document.getElementById('hero-standard');
       var tpl = document.getElementById('xm-hero-tpl');
@@ -1299,7 +1402,7 @@
       ['d','h','m','s'].forEach(function(k){ els[k] = box.querySelector('[data-u="' + k + '"]'); });
       function pad(n){ return (n < 10 ? '0' : '') + n; }
       function tick(){
-        var diff = Math.max(0, Math.floor((target - Date.now()) / 1000));
+        var diff = Math.max(0, Math.floor((target - window.sbaNow()) / 1000));
         if (!diff) { box.classList.add('is-done'); return; }
         els.d.textContent = pad(Math.floor(diff / 86400)); els.h.textContent = pad(Math.floor(diff % 86400 / 3600));
         els.m.textContent = pad(Math.floor(diff % 3600 / 60)); els.s.textContent = pad(diff % 60);
@@ -2410,6 +2513,79 @@
     .nov-pill, .nov-panel, .nov-arrow, .nov-x, .nov-close { transition:none !important; }
   }
 </style>
+<style>
+  /* Christmas Eve "Santa is live" pill: bottom-left on desktop, stacked above the offer pill on phones. */
+  #santa-live { position:fixed; left:24px; bottom:24px; z-index:997; opacity:0; transform:translateY(14px); pointer-events:none;
+    transition:opacity .5s ease, transform .6s cubic-bezier(.34,1.4,.64,1); }
+  #santa-live.is-shown { opacity:1; transform:none; pointer-events:auto; }
+  #santa-live[hidden] { display:none; }
+  .sl-link { display:flex; align-items:center; gap:12px; padding:10px 18px 10px 10px; border-radius:999px; text-decoration:none;
+    background:linear-gradient(135deg,#0F2340 0%,#0A1628 60%,#10301F 100%); border:1px solid rgba(233,207,143,.45);
+    box-shadow:0 1px 0 rgba(255,255,255,.08) inset, 0 18px 40px -14px rgba(10,22,40,.7), 0 6px 14px -6px rgba(227,194,122,.35);
+    transition:transform .3s cubic-bezier(.34,1.56,.64,1); }
+  .sl-link:hover { transform:translateY(-2px); }
+  .sl-link:active { transform:scale(.97); }
+  .sl-link:focus-visible { outline:2px solid #E3C27A; outline-offset:3px; }
+  .sl-icon { width:38px; height:38px; border-radius:50%; display:grid; place-items:center; font-size:20px; line-height:1;
+    background:radial-gradient(circle at 35% 30%,#3A1A1A,#1B0E0E); border:1px solid rgba(233,207,143,.5); }
+  .sl-text { display:flex; flex-direction:column; gap:2px; font-family:'Nunito',sans-serif; }
+  .sl-eyebrow { display:inline-flex; align-items:center; gap:7px; font-weight:800; font-size:.62rem; letter-spacing:.22em; text-transform:uppercase; color:#FF8A80; }
+  .sl-title { font-weight:800; font-size:.92rem; color:#FBEBC2; }
+  .sl-arrow { color:#E3C27A; transition:transform .35s cubic-bezier(.34,1.56,.64,1); }
+  .sl-link:hover .sl-arrow { transform:translateX(3px); }
+  @media (max-width:639px) {
+    #santa-live { left:12px; right:auto; bottom:80px; }
+    .sl-link { padding:8px 16px 8px 8px; gap:10px; }
+    .sl-icon { width:34px; height:34px; font-size:18px; }
+  }
+  @media (prefers-reduced-motion: reduce) { #santa-live, .sl-link, .sl-arrow { transition:none; } }
+</style>
+<div id="santa-live" hidden>
+  <a class="sl-link" href="santa-tracker.html">
+    <span class="sl-icon" aria-hidden="true">🎅</span>
+    <span class="sl-text"><span class="sl-eyebrow"><span class="sb-live-dot" aria-hidden="true"></span><span class="sl-eye-txt">Live now</span></span><span class="sl-title">Santa is flying — track him</span></span>
+    <svg class="sl-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </a>
+</div>
+<script>
+  /* Christmas Eve only: from Santa's take-off (Dec 24, 4 AM Central) to his return (Dec 25, 5 AM) the homepage shows him LIVE;
+     until noon Christmas Day it offers the replay. Outside that window nothing changes. */
+  (function(){
+    var DEPART = Date.UTC(2026, 11, 24, 10), FINISH = Date.UTC(2026, 11, 25, 11), END = Date.UTC(2026, 11, 25, 18);
+    var clock = window.sbaNow || Date.now, t = clock();
+    var pill = document.getElementById('santa-live');
+    if (t < DEPART || t >= END) { if (pill) pill.remove(); return; }
+    var live = t < FINISH, arrow = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+    var link = document.querySelector('.xm-hero .xm-track');
+    if (link) {
+      link.classList.add('is-live');
+      link.innerHTML = live
+        ? '<span class="sb-live-tag"><span class="sb-live-dot" aria-hidden="true"></span>LIVE</span><span class="sb-long">Santa is flying now — track him</span><span class="sb-short">Track Santa\'s flight</span> ' + arrow
+        : 'Santa made it home — see his journey ' + arrow;
+    }
+    var hero = document.querySelector('.xm-hero');
+    if (hero && live) hero.classList.add('is-eve');
+    var label = document.querySelector('.xm-hero .v4-count-label');
+    if (label && live) label.textContent = 'Santa reaches our neighborhood in';
+
+    if (!pill) return;
+    if (!live) {
+      pill.querySelector('.sb-live-dot').remove();
+      pill.querySelector('.sl-eye-txt').textContent = 'Merry Christmas';
+      pill.querySelector('.sl-title').textContent = "See Santa's journey";
+    }
+    pill.hidden = false;
+    /* The pill only appears once the hero's own LIVE button has scrolled out of view, so the two never compete. */
+    if (link && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function(entries){ pill.classList.toggle('is-shown', !entries[0].isIntersecting); }).observe(link);
+    } else {
+      setTimeout(function(){ pill.classList.add('is-shown'); }, 1200);
+    }
+    /* switch itself off if the page is left open past the window */
+    setTimeout(function(){ location.reload(); }, Math.min((live ? FINISH : END) - t + 1000, 2147483000));
+  })();
+</script>
 <div id="nov-offer" hidden>
   <div class="nov-pill">
     <button type="button" class="nov-open-btn" aria-expanded="false" aria-controls="nov-panel">
