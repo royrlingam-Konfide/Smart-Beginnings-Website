@@ -167,6 +167,10 @@
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
   <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
 
@@ -2381,6 +2385,25 @@
       root.remove();
     });
   })();
+</script>
+<script>
+  document.addEventListener('click', function (e) {
+    var node = e.target;
+    var el = null;
+    while (node && node !== document) {
+      if (node.tagName === 'A') { el = node; break; }
+      node = node.parentNode;
+    }
+    if (!el) return;
+    var href = el.getAttribute('href') || '';
+    var path = href.split('#')[0].split('?')[0];
+    var name = '';
+    if (/(^|\/)santa-tracker\.html$/.test(path)) name = 'Santa Live Track Click';
+    else if (/(^|\/)schedule-tour\.html$/.test(path)) name = 'Schedule a Tour Click';
+    else if (/(^|\/)location-(oswego|kirk|ogden)\.html$/.test(path)) name = 'Location Click';
+    if (!name || typeof window.va !== 'function') return;
+    window.va('event', { name: name });
+  }, true);
 </script>
 </body>
 </html>
