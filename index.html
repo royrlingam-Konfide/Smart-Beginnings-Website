@@ -50,6 +50,13 @@
 
     /* Nav */
     #site-header { position: fixed; top: 0; left: 0; right: 0; z-index: 50; background: transparent; transition: background 0.4s ease, backdrop-filter 0.4s ease, box-shadow 0.4s ease; }
+    /* Dark seasonal heroes (Christmas / New Year): light backing behind the logo while the header is transparent */
+    .site-logo { transition: background-color 0.4s ease, box-shadow 0.4s ease, padding 0.4s ease; border-radius: 14px; }
+    body:has(.ny-hero, .xm-hero) #site-header:not(.scrolled):not(.menu-open) .site-logo {
+      background-color: rgba(255,255,255,0.95); padding: 6px 12px;
+      box-shadow: 0 0 0 1px rgba(227,194,122,0.55), 0 10px 28px -10px rgba(227,194,122,0.55), 0 2px 10px rgba(0,0,0,0.35);
+    }
+    @media (max-width: 1023px) { body:has(.ny-hero, .xm-hero) #site-header:not(.scrolled):not(.menu-open) .site-logo { padding: 4px 9px; border-radius: 12px; } }
     #site-header.scrolled { background: rgba(255,255,255,0.92); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); box-shadow: 0 2px 24px rgba(0,0,0,0.09); }
     #site-header .nav-link { color: rgba(255,255,255,0.92); }
     #site-header .nav-link::after { background: #F5A623; }
@@ -277,6 +284,29 @@
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
   </script>
   <script defer src="/_vercel/insights/script.js"></script>
+  <style id="sb-social-css">
+    .sbs-label{font-family:'Nunito',sans-serif;font-weight:700;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.45);margin:0 0 12px}
+    .sbs{display:flex;gap:10px;align-items:center}
+    .sbs-btn{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);display:inline-flex;align-items:center;justify-content:center;color:#fff;cursor:pointer;list-style:none;text-decoration:none;transition:transform .45s cubic-bezier(.34,1.56,.64,1),background-color .25s ease,border-color .25s ease,box-shadow .25s ease}
+    .sbs-btn svg{width:16px;height:16px}
+    .sbs-btn:hover,details.sbs-fb[open]>summary.sbs-btn{background:#1565C0;border-color:transparent;box-shadow:0 10px 22px -8px #1565C0}
+    .sbs-btn:hover{transform:translateY(-3px)}
+    .sbs-btn:active{transform:translateY(0) scale(.93)}
+    .sbs-btn:focus-visible,.sbs-menu a:focus-visible{outline:2px solid #F5A623;outline-offset:3px}
+    details.sbs-fb{position:relative}
+    details.sbs-fb>summary::-webkit-details-marker{display:none}
+    .sbs-menu{position:absolute;bottom:calc(100% + 12px);left:0;width:262px;background:#242424;border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:8px;z-index:40;box-shadow:0 2px 6px rgba(0,0,0,.25),0 24px 48px -16px rgba(0,0,0,.65);animation:sbsIn .35s cubic-bezier(.34,1.56,.64,1)}
+    .sbs-menu-title{font-family:'Nunito',sans-serif;font-weight:700;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.4);margin:6px 10px}
+    .sbs-menu a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px;border-radius:10px;color:#fff;text-decoration:none;transition:background-color .2s ease}
+    .sbs-menu a:hover{background:rgba(255,255,255,.07)}
+    .sbs-menu a:active{background:rgba(255,255,255,.12)}
+    .sbs-menu b{display:block;font-family:'Nunito',sans-serif;font-weight:700;font-size:.85rem;line-height:1.3}
+    .sbs-menu small{display:block;font-family:'Open Sans',sans-serif;font-size:.72rem;color:rgba(255,255,255,.5);margin-top:2px}
+    .sbs-ext{width:14px;height:14px;flex:none;color:rgba(255,255,255,.4);transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+    .sbs-menu a:hover .sbs-ext{transform:translate(2px,-2px);color:#F5A623}
+    @keyframes sbsIn{from{opacity:0;transform:translateY(6px) scale(.97)}to{opacity:1;transform:none}}
+    @media (prefers-reduced-motion:reduce){.sbs-menu{animation:none}.sbs-btn{transition:none}}
+  </style>
   <!-- Meta Pixel Code -->
   <script>
     !function(f,b,e,v,n,t,s)
@@ -290,7 +320,7 @@
     fbq('init', '2197690111113695');
     fbq('track', 'PageView');
   </script>
-  <noscript><img loading="lazy" decoding="async" height="1" width="1" style="display:none"
+  <noscript><img height="1" width="1" style="display:none"
     src="https://www.facebook.com/tr?id=2197690111113695&ev=PageView&noscript=1"
   /></noscript>
   <!-- End Meta Pixel Code -->
@@ -2551,7 +2581,7 @@
     <!-- Quote Banner — full-bleed dark teal -->
     <div style="margin:64px 0 0;background:linear-gradient(135deg,#052e22 0%,#1565C0 60%,#0d8a70 100%);padding:80px 24px;position:relative;overflow:hidden;" class="reveal">
       <!-- Decorative noise/grain -->
-      <div aria-hidden="true" style="position:absolute;inset:0;background-image:url(\"data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E\");opacity:0.4;pointer-events:none;"></div>
+      <div aria-hidden="true" style="position:absolute;inset:0;background-image:url(&quot;data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E&quot;);opacity:0.4;pointer-events:none;"></div>
       <!-- Giant decorative quote mark left -->
       <div aria-hidden="true" style="position:absolute;top:-40px;left:40px;font-size:28rem;line-height:1;color:rgba(255,255,255,0.04);font-family:Georgia,serif;pointer-events:none;user-select:none;">"</div>
       <!-- Amber glow -->
@@ -2747,10 +2777,7 @@
       <div>
         <a href="index.html" style="display:inline-block;margin-bottom:16px;"><img loading="lazy" decoding="async" src="logo-web.png" alt="Smart Beginnings Academy" style="height:52px;width:auto;filter:brightness(0) invert(1);" /></a>
         <p style="font-family:'Open Sans',sans-serif;font-size:0.85rem;color:rgba(255,255,255,0.55);line-height:1.72;margin:0 0 20px;">A physician-founded preschool where every child's learning journey begins with care, science, and heart.</p>
-        <div style="display:flex;gap:10px;">
-          <a href="#" aria-label="Facebook" style="width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;transition:background 0.2s;" onmouseover="this.style.background='#1565C0'" onmouseout="this.style.background='rgba(255,255,255,0.1)'"><svg width="15" height="15" viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
-          <a href="#" aria-label="Instagram" style="width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;transition:background 0.2s;" onmouseover="this.style.background='#1565C0'" onmouseout="this.style.background='rgba(255,255,255,0.1)'"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
-        </div>
+        <p class="sbs-label">Follow us</p><div class="sbs"><details class="sbs-fb"><summary class="sbs-btn" aria-label="Facebook: choose a center"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></summary><div class="sbs-menu"><p class="sbs-menu-title">Choose your center</p><a href="https://www.facebook.com/profile.php?id=61564022137902" target="_blank" rel="noopener" aria-label="Oswego Facebook page (opens in a new tab)"><span><b>Oswego</b><small>750 5th St, Oswego</small></span><svg class="sbs-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a href="https://www.facebook.com/108759024814972" target="_blank" rel="noopener" aria-label="Kirk & Butterfield Facebook page (opens in a new tab)"><span><b>Kirk &amp; Butterfield</b><small>1555 Mesa Ln, Aurora</small></span><svg class="sbs-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a href="https://www.facebook.com/smartbeginningsofogdenandIL59" target="_blank" rel="noopener" aria-label="Ogden & IL-59 Facebook page (opens in a new tab)"><span><b>Ogden &amp; IL&#8209;59</b><small>4105 Healthway Dr, Aurora</small></span><svg class="sbs-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div></details><a class="sbs-btn" href="https://www.instagram.com/smartbeginningsacademy/" target="_blank" rel="noopener" aria-label="Instagram (opens in a new tab)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a></div>
       </div>
 
       <!-- Quick Links -->
@@ -2801,7 +2828,7 @@
             <div>
               <span style="font-family:'Nunito',sans-serif;font-weight:700;font-size:0.82rem;color:white;transition:color 0.2s;">Kirk &amp; Butterfield</span>
               <span style="font-family:'Open Sans',sans-serif;font-size:0.73rem;color:rgba(255,255,255,0.45);margin-left:6px;">1555 Mesa Ln, Aurora IL</span>
-              <a href="https://www.facebook.com/Smartbeginningsofkirkandbutterfield" target="_blank" rel="noopener" aria-label="Kirk & Butterfield Facebook page" style="display:inline-flex;align-items:center;gap:4px;font-family:'Open Sans',sans-serif;font-size:0.7rem;color:#64B5F6;text-decoration:none;margin-top:4px;transition:opacity 0.2s;" onmouseover="this.style.opacity='0.7'" onmouseout="this.style.opacity='1'"><svg width="11" height="11" viewBox="0 0 24 24" fill="#64B5F6" aria-hidden="true"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg> Facebook</a>
+              <a href="https://www.facebook.com/108759024814972" target="_blank" rel="noopener" aria-label="Kirk & Butterfield Facebook page" style="display:inline-flex;align-items:center;gap:4px;font-family:'Open Sans',sans-serif;font-size:0.7rem;color:#64B5F6;text-decoration:none;margin-top:4px;transition:opacity 0.2s;" onmouseover="this.style.opacity='0.7'" onmouseout="this.style.opacity='1'"><svg width="11" height="11" viewBox="0 0 24 24" fill="#64B5F6" aria-hidden="true"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg> Facebook</a>
             </div>
             </div>
           </a>
@@ -3050,23 +3077,23 @@
   <div class="nov-pill">
     <button type="button" class="nov-open-btn" aria-expanded="false" aria-controls="nov-panel">
       <span class="nov-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 010-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 000-5C13 2 12 7 12 7z" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-      <span><span class="nov-eyebrow">December Offer</span><span class="nov-title">One week free when you enroll</span></span>
+      <span><span class="nov-eyebrow">New Year Offer</span><span class="nov-title">4th week free when you enroll</span></span>
       <span class="nov-arrow" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M12 5l7 7-7 7" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
     </button>
-    <button type="button" class="nov-x" aria-label="Dismiss December offer"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
+    <button type="button" class="nov-x" aria-label="Dismiss New Year offer"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
   </div>
 
   <div class="nov-panel" id="nov-panel" role="dialog" aria-labelledby="nov-panel-title">
     <div class="nov-head">
-      <span class="nov-eyebrow" style="color:#FFC966;">December 2026</span>
-      <h2 id="nov-panel-title">A warm welcome this holiday season</h2>
-      <p>Three ways to join, or share, the Smart Beginnings family this month.</p>
+      <span class="nov-eyebrow" style="color:#FFC966;">New Year 2027</span>
+      <h2 id="nov-panel-title">A warm welcome for the new year</h2>
+      <p>Three ways to join, or share, the Smart Beginnings family this January.</p>
       <button type="button" class="nov-close" aria-label="Close offer details"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
     </div>
     <ul class="nov-list">
       <li class="nov-item">
         <span class="nov-badge" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V6a2 2 0 012-2zM9 15l2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        <div><h3><small>New families</small>4th week free</h3><p>Enroll your child in December and, after your first three weeks with us, your fourth week is on us.</p></div>
+        <div><h3><small>New families</small>4th week free</h3><p>Enroll your child by January 31 and, after your first three weeks with us, your fourth week is on us.</p></div>
       </li>
       <li class="nov-item">
         <span class="nov-badge" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
@@ -3079,18 +3106,18 @@
     </ul>
     <div class="nov-foot">
       <a href="schedule-tour.html" class="btn-amber">Schedule a Tour <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-      <p class="nov-fine">Offers apply to enrollments in December 2026. Ask our team for full details.</p>
+      <p class="nov-fine">Offers apply to enrollments through January 31, 2027. Ask our team for full details.</p>
     </div>
   </div>
 </div>
 <script>
-  /* December offer: pill appears after a moment; click opens details. Dismiss hides it for the rest of the visit. Auto-hides Jan 1, 2027 00:00 CST. */
+  /* New Year offer: pill appears after a moment; click opens details. Dismiss hides it for the rest of the visit. Auto-hides Feb 1, 2027 00:00 CST. */
   (function(){
     var root = document.getElementById('nov-offer');
     if (!root) return;
     var dismissed = false;
-    try { dismissed = sessionStorage.getItem('sbaDecOffer') === 'x'; } catch(e) {}
-    if (Date.now() >= Date.UTC(2027, 0, 1, 6, 0, 0) || dismissed) { root.remove(); return; }
+    try { dismissed = sessionStorage.getItem('sbaNyOffer') === 'x'; } catch(e) {}
+    if (Date.now() >= Date.UTC(2027, 1, 1, 6, 0, 0) || dismissed) { root.remove(); return; }
     var openBtn = root.querySelector('.nov-open-btn'), panel = root.querySelector('.nov-panel'), closeBtn = root.querySelector('.nov-close');
     root.hidden = false;
     setTimeout(function(){ root.classList.add('is-shown'); }, 1800);
@@ -3104,7 +3131,7 @@
     document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && root.classList.contains('is-open')) setOpen(false); });
     document.addEventListener('click', function(e){ if (root.classList.contains('is-open') && !root.contains(e.target)) setOpen(false); });
     root.querySelector('.nov-x').addEventListener('click', function(){
-      try { sessionStorage.setItem('sbaDecOffer', 'x'); } catch(e) {}
+      try { sessionStorage.setItem('sbaNyOffer', 'x'); } catch(e) {}
       root.remove();
     });
   })();
@@ -3127,6 +3154,14 @@
     if (!name || typeof window.va !== 'function') return;
     window.va('event', { name: name });
   }, true);
+</script>
+<script>
+  /* Footer Facebook menu: close on outside click or Escape */
+  (function(){
+    function closeAll(except){ document.querySelectorAll('details.sbs-fb[open]').forEach(function(d){ if (d !== except) d.removeAttribute('open'); }); }
+    document.addEventListener('click', function(e){ closeAll(e.target.closest && e.target.closest('details.sbs-fb')); });
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape') { var o = document.querySelector('details.sbs-fb[open]'); if (o) { o.removeAttribute('open'); o.querySelector('summary').focus(); } } });
+  })();
 </script>
 </body>
 </html>
