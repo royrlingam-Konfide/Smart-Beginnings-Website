@@ -8,23 +8,40 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Nunito:wght@400;500;600;700;800;900&family=Open+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            teal: { primary: '#1565C0', mid: '#0D856D', dark: '#0D2445', light: '#E3F0FF' },
-            amber: { primary: '#F5A623', dark: '#E8950F', light: '#FEF3D8' },
-          },
-          fontFamily: {
-            heading: ['Nunito', 'sans-serif'],
-            body: ['Open Sans', 'sans-serif'],
-          },
-        }
-      }
-    }
-  </script>
+  <style id="base-reset">
+    /* Replaces the Tailwind CDN (was ~400 KB of render-blocking JS). Same base reset Tailwind applied (its "preflight"). */
+    *,::before,::after{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}
+    html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+    body{margin:0;line-height:inherit}
+    hr{height:0;color:inherit;border-top-width:1px}
+    abbr:where([title]){text-decoration:underline dotted}
+    h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}
+    a{color:inherit;text-decoration:inherit}
+    b,strong{font-weight:bolder}
+    code,kbd,samp,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:1em}
+    small{font-size:80%}
+    sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}
+    sub{bottom:-.25em} sup{top:-.5em}
+    table{text-indent:0;border-color:inherit;border-collapse:collapse}
+    button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}
+    button,select{text-transform:none}
+    button,input:where([type='button']),input:where([type='reset']),input:where([type='submit']){-webkit-appearance:button;background-color:transparent;background-image:none}
+    :-moz-focusring{outline:auto}
+    progress{vertical-align:baseline}
+    summary{display:list-item}
+    blockquote,dl,dd,h1,h2,h3,h4,h5,h6,hr,figure,p,pre{margin:0}
+    fieldset{margin:0;padding:0}
+    legend{padding:0}
+    ol,ul,menu{list-style:none;margin:0;padding:0}
+    dialog{padding:0}
+    textarea{resize:vertical}
+    input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}
+    button,[role="button"]{cursor:pointer}
+    :disabled{cursor:default}
+    img,svg,video,canvas,audio,iframe,embed,object{display:block;vertical-align:middle}
+    img,video{max-width:100%;height:auto}
+    [hidden]:where(:not([hidden="until-found"])){display:none}
+  </style>
   <style>
     *, *::before, *::after { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -273,7 +290,7 @@
     fbq('init', '2197690111113695');
     fbq('track', 'PageView');
   </script>
-  <noscript><img height="1" width="1" style="display:none"
+  <noscript><img loading="lazy" decoding="async" height="1" width="1" style="display:none"
     src="https://www.facebook.com/tr?id=2197690111113695&ev=PageView&noscript=1"
   /></noscript>
   <!-- End Meta Pixel Code -->
@@ -298,7 +315,7 @@
 
       <!-- Logo -->
       <a href="index.html" aria-label="Smart Beginnings Academy — Home" style="flex-shrink:0;">
-        <img src="Logo Transparency_Shadow.png" alt="Smart Beginnings Academy" class="site-logo" style="height:68px;width:auto;" />
+        <img src="logo-web.png" alt="Smart Beginnings Academy" class="site-logo" style="height:68px;width:auto;" />
       </a>
 
       <!-- Desktop Links -->
@@ -447,7 +464,7 @@
     <div style="padding:18px 20px 20px;">
       <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
         <div style="flex-shrink:0;width:48px;height:48px;border-radius:14px;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.15);display:flex;align-items:center;justify-content:center;overflow:hidden;">
-          <img src="IMG_0828.jpeg" alt="Color Run" style="width:100%;height:100%;object-fit:cover;object-position:center 60%;">
+          <img loading="lazy" decoding="async" src="color-run-2026-kids.jpg" alt="Color Run" style="width:100%;height:100%;object-fit:cover;object-position:center 60%;">
         </div>
         <div>
           <div style="font-family:'Nunito',sans-serif;font-weight:900;font-size:1.05rem;color:white;line-height:1.2;margin-bottom:3px;">Our First Color Run!</div>
@@ -606,8 +623,8 @@
     </style>
     <div id="hb-slides" aria-hidden="true" style="position:absolute;inset:0;z-index:0;overflow:hidden;">
       <figure class="hb-slide is-active"><img class="hb-blur" src="hero-infant-circle.jpeg" alt=""><div class="hb-sharp"><img src="hero-infant-circle.jpeg" alt=""></div></figure>
-      <figure class="hb-slide"><img class="hb-blur" src="hero-bubbles.jpeg" alt=""><div class="hb-sharp"><img src="hero-bubbles.jpeg" alt="" style="object-position:center 40%;"></div></figure>
-      <figure class="hb-slide"><img class="hb-blur" src="hero-magnatiles.jpeg" alt=""><div class="hb-sharp"><img src="hero-magnatiles.jpeg" alt=""></div></figure>
+      <figure class="hb-slide"><img loading="lazy" decoding="async" class="hb-blur" src="hero-bubbles.jpeg" alt=""><div class="hb-sharp"><img loading="lazy" decoding="async" src="hero-bubbles.jpeg" alt="" style="object-position:center 40%;"></div></figure>
+      <figure class="hb-slide"><img loading="lazy" decoding="async" class="hb-blur" src="hero-magnatiles.jpeg" alt=""><div class="hb-sharp"><img loading="lazy" decoding="async" src="hero-magnatiles.jpeg" alt=""></div></figure>
       <div class="tg-only tg-warm"></div>
       <div class="tg-only tg-glow"></div>
       <!-- Color treatment + scrims for legibility -->
@@ -940,9 +957,9 @@
       <div class="tk-visual hero-in hero-in-3">
         <div class="tk-outline" aria-hidden="true"></div>
         <div class="tk-arch" id="tk-slides">
-          <figure class="tk-slide is-active"><img src="hero-infant-circle.jpeg" alt="Teachers playing with smiling babies at Smart Beginnings Academy" style="object-position:52% 60%;"></figure>
-          <figure class="tk-slide"><img src="hero-bubbles.jpeg" alt="Teacher and preschoolers blowing bubbles together" style="object-position:55% 45%;"></figure>
-          <figure class="tk-slide"><img src="hero-magnatiles.jpeg" alt="Teacher and toddlers building with magnetic tiles" style="object-position:center 55%;"></figure>
+          <figure class="tk-slide is-active"><img loading="lazy" decoding="async" src="hero-infant-circle.jpeg" alt="Teachers playing with smiling babies at Smart Beginnings Academy" style="object-position:52% 60%;"></figure>
+          <figure class="tk-slide"><img loading="lazy" decoding="async" src="hero-bubbles.jpeg" alt="Teacher and preschoolers blowing bubbles together" style="object-position:55% 45%;"></figure>
+          <figure class="tk-slide"><img loading="lazy" decoding="async" src="hero-magnatiles.jpeg" alt="Teacher and toddlers building with magnetic tiles" style="object-position:center 55%;"></figure>
         </div>
         <div class="tk-seal" aria-hidden="true">
           <svg class="tk-ring" viewBox="0 0 132 132"><defs><path id="tkCirc" d="M66 66m-50 0a50 50 0 1 1 100 0a50 50 0 1 1-100 0"/></defs>
@@ -1323,7 +1340,7 @@
 <path d="M201 342 q-14 -16 -20 -3 q4 7 20 3 q16 4 20 -3 q-6 -13 -20 3z" fill="url(#x2Gd)"/>
 </svg>
         <div class="xm2-photo is-video" id="xm-slides" role="button" tabindex="0" aria-label="Play our holiday message video">
-          <figure class="xm-slide is-active"><img src="holiday-message-2026.jpg" alt="The Smart Beginnings Academy team in front of a Christmas tree"></figure>
+          <figure class="xm-slide is-active"><img loading="lazy" decoding="async" src="holiday-message-2026.jpg" alt="The Smart Beginnings Academy team in front of a Christmas tree"></figure>
         </div>
         <svg class="xm2-fly" viewBox="0 0 520 210" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
 <linearGradient id="xfFur" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A56E48"/><stop offset="1" stop-color="#7A4A2E"/></linearGradient>
@@ -1999,7 +2016,7 @@
 
         <!-- Tile — Brittney 11 years -->
         <a class="cs-tile" href="blog-brittney-11-years.html" style="display:block;text-decoration:none;border-radius:20px;overflow:hidden;position:relative;aspect-ratio:4/3;flex-shrink:0;box-shadow:0 8px 32px rgba(11,110,90,0.12),0 2px 8px rgba(0,0,0,0.06);transition:transform 0.3s cubic-bezier(0.34,1.56,0.64,1),box-shadow 0.3s;" onmouseover="this.style.transform='translateY(-6px)';this.style.boxShadow='0 20px 48px rgba(11,110,90,0.20),0 4px 16px rgba(0,0,0,0.08)'" onmouseout="this.style.transform='translateY(0)';this.style.boxShadow='0 8px 32px rgba(11,110,90,0.12),0 2px 8px rgba(0,0,0,0.06)'">
-          <img src="brittney-11-year-anniversary.jpg" alt="Brittney holding her 11-year anniversary award with the team" style="width:100%;height:100%;object-fit:cover;object-position:center 8%;display:block;transform:scale(1.07);transform-origin:center 30%;" />
+          <img loading="lazy" decoding="async" src="brittney-11-year-anniversary.jpg" alt="Brittney holding her 11-year anniversary award with the team" style="width:100%;height:100%;object-fit:cover;object-position:center 8%;display:block;transform:scale(1.07);transform-origin:center 30%;" />
           <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(6,61,48,0.88) 0%,rgba(6,61,48,0.25) 45%,transparent 70%);"></div>
           <div style="position:absolute;top:14px;left:14px;background:rgba(245,166,35,0.95);backdrop-filter:blur(4px);color:#3D2000;font-family:'Nunito',sans-serif;font-weight:800;font-size:0.65rem;text-transform:uppercase;letter-spacing:0.08em;padding:4px 10px;border-radius:999px;">11 Years</div>
           <div style="position:absolute;bottom:0;left:0;right:0;padding:18px 18px 20px;">
@@ -2010,7 +2027,7 @@
 
         <!-- Tile 1 — Kids smiling -->
         <a class="cs-tile" href="community-color-run-2026.html" style="display:block;text-decoration:none;border-radius:20px;overflow:hidden;position:relative;aspect-ratio:4/3;flex-shrink:0;box-shadow:0 8px 32px rgba(11,110,90,0.12),0 2px 8px rgba(0,0,0,0.06);transition:transform 0.3s cubic-bezier(0.34,1.56,0.64,1),box-shadow 0.3s;" onmouseover="this.style.transform='translateY(-6px)';this.style.boxShadow='0 20px 48px rgba(11,110,90,0.20),0 4px 16px rgba(0,0,0,0.08)'" onmouseout="this.style.transform='translateY(0)';this.style.boxShadow='0 8px 32px rgba(11,110,90,0.12),0 2px 8px rgba(0,0,0,0.06)'">
-          <img src="IMG_0828.jpeg" alt="Kids celebrating at the SBA Color Run 2026" style="width:100%;height:100%;object-fit:cover;object-position:center 30%;display:block;" />
+          <img loading="lazy" decoding="async" src="color-run-2026-kids.jpg" alt="Kids celebrating at the SBA Color Run 2026" style="width:100%;height:100%;object-fit:cover;object-position:center 30%;display:block;" />
           <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(6,61,48,0.88) 0%,rgba(6,61,48,0.25) 45%,transparent 70%);"></div>
           <div style="position:absolute;top:14px;left:14px;background:rgba(245,166,35,0.95);backdrop-filter:blur(4px);color:#3D2000;font-family:'Nunito',sans-serif;font-weight:800;font-size:0.65rem;text-transform:uppercase;letter-spacing:0.08em;padding:4px 10px;border-radius:999px;">#SBAColorRun2026</div>
           <div style="position:absolute;bottom:0;left:0;right:0;padding:18px 18px 20px;">
@@ -2021,7 +2038,7 @@
 
         <!-- Tile 2 — Teacher Appreciation 2026 -->
         <a class="cs-tile" href="blog-teacher-appreciation-2026.html" style="display:block;text-decoration:none;border-radius:20px;overflow:hidden;position:relative;aspect-ratio:4/3;flex-shrink:0;box-shadow:0 8px 32px rgba(11,110,90,0.12),0 2px 8px rgba(0,0,0,0.06);transition:transform 0.3s cubic-bezier(0.34,1.56,0.64,1),box-shadow 0.3s;" onmouseover="this.style.transform='translateY(-6px)';this.style.boxShadow='0 20px 48px rgba(11,110,90,0.20),0 4px 16px rgba(0,0,0,0.08)'" onmouseout="this.style.transform='translateY(0)';this.style.boxShadow='0 8px 32px rgba(11,110,90,0.12),0 2px 8px rgba(0,0,0,0.06)'">
-          <img src="Teacher Appreciation 2026/IMG_3530.jpg" alt="Teacher Appreciation Week 2026 — superhero coffee bar" style="width:100%;height:100%;object-fit:cover;object-position:center 30%;display:block;" />
+          <img loading="lazy" decoding="async" src="Teacher Appreciation 2026/IMG_3530.jpg" alt="Teacher Appreciation Week 2026 — superhero coffee bar" style="width:100%;height:100%;object-fit:cover;object-position:center 30%;display:block;" />
           <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(6,61,48,0.88) 0%,rgba(6,61,48,0.25) 45%,transparent 70%);"></div>
           <div style="position:absolute;top:14px;left:14px;background:rgba(245,166,35,0.95);backdrop-filter:blur(4px);color:#3D2000;font-family:'Nunito',sans-serif;font-weight:800;font-size:0.65rem;text-transform:uppercase;letter-spacing:0.08em;padding:4px 10px;border-radius:999px;">Teacher Appreciation Week</div>
           <div style="position:absolute;bottom:0;left:0;right:0;padding:18px 18px 20px;">
@@ -2032,7 +2049,7 @@
 
         <!-- Tile 3 — Family crossing finish -->
         <a class="cs-tile" href="community-color-run-2026.html" style="display:block;text-decoration:none;border-radius:20px;overflow:hidden;position:relative;aspect-ratio:4/3;flex-shrink:0;box-shadow:0 8px 32px rgba(11,110,90,0.12),0 2px 8px rgba(0,0,0,0.06);transition:transform 0.3s cubic-bezier(0.34,1.56,0.64,1),box-shadow 0.3s;" onmouseover="this.style.transform='translateY(-6px)';this.style.boxShadow='0 20px 48px rgba(11,110,90,0.20),0 4px 16px rgba(0,0,0,0.08)'" onmouseout="this.style.transform='translateY(0)';this.style.boxShadow='0 8px 32px rgba(11,110,90,0.12),0 2px 8px rgba(0,0,0,0.06)'">
-          <img src="IMG_7360.jpeg" alt="Family running at the SBA Color Run 2026" style="width:100%;height:100%;object-fit:cover;object-position:center 20%;display:block;" />
+          <img loading="lazy" decoding="async" src="color-run-2026-family.jpg" alt="Family running at the SBA Color Run 2026" style="width:100%;height:100%;object-fit:cover;object-position:center 20%;display:block;" />
           <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(6,61,48,0.88) 0%,rgba(6,61,48,0.25) 45%,transparent 70%);"></div>
           <div style="position:absolute;top:14px;left:14px;background:rgba(245,166,35,0.95);backdrop-filter:blur(4px);color:#3D2000;font-family:'Nunito',sans-serif;font-weight:800;font-size:0.65rem;text-transform:uppercase;letter-spacing:0.08em;padding:4px 10px;border-radius:999px;">#SBAColorRun2026</div>
           <div style="position:absolute;bottom:0;left:0;right:0;padding:18px 18px 20px;">
@@ -2043,7 +2060,7 @@
 
         <!-- (loop copy) Tile — Brittney 11 years -->
         <a class="cs-tile" aria-hidden="true" tabindex="-1" data-dup href="blog-brittney-11-years.html" style="display:block;text-decoration:none;border-radius:20px;overflow:hidden;position:relative;aspect-ratio:4/3;flex-shrink:0;box-shadow:0 8px 32px rgba(11,110,90,0.12),0 2px 8px rgba(0,0,0,0.06);transition:transform 0.3s cubic-bezier(0.34,1.56,0.64,1),box-shadow 0.3s;" onmouseover="this.style.transform='translateY(-6px)';this.style.boxShadow='0 20px 48px rgba(11,110,90,0.20),0 4px 16px rgba(0,0,0,0.08)'" onmouseout="this.style.transform='translateY(0)';this.style.boxShadow='0 8px 32px rgba(11,110,90,0.12),0 2px 8px rgba(0,0,0,0.06)'">
-          <img src="brittney-11-year-anniversary.jpg" alt="Brittney holding her 11-year anniversary award with the team" style="width:100%;height:100%;object-fit:cover;object-position:center 8%;display:block;transform:scale(1.07);transform-origin:center 30%;" />
+          <img loading="lazy" decoding="async" src="brittney-11-year-anniversary.jpg" alt="Brittney holding her 11-year anniversary award with the team" style="width:100%;height:100%;object-fit:cover;object-position:center 8%;display:block;transform:scale(1.07);transform-origin:center 30%;" />
           <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(6,61,48,0.88) 0%,rgba(6,61,48,0.25) 45%,transparent 70%);"></div>
           <div style="position:absolute;top:14px;left:14px;background:rgba(245,166,35,0.95);backdrop-filter:blur(4px);color:#3D2000;font-family:'Nunito',sans-serif;font-weight:800;font-size:0.65rem;text-transform:uppercase;letter-spacing:0.08em;padding:4px 10px;border-radius:999px;">11 Years</div>
           <div style="position:absolute;bottom:0;left:0;right:0;padding:18px 18px 20px;">
@@ -2054,7 +2071,7 @@
 
         <!-- (loop copy) Tile 1 — Kids smiling -->
         <a class="cs-tile" aria-hidden="true" tabindex="-1" data-dup href="community-color-run-2026.html" style="display:block;text-decoration:none;border-radius:20px;overflow:hidden;position:relative;aspect-ratio:4/3;flex-shrink:0;box-shadow:0 8px 32px rgba(11,110,90,0.12),0 2px 8px rgba(0,0,0,0.06);transition:transform 0.3s cubic-bezier(0.34,1.56,0.64,1),box-shadow 0.3s;" onmouseover="this.style.transform='translateY(-6px)';this.style.boxShadow='0 20px 48px rgba(11,110,90,0.20),0 4px 16px rgba(0,0,0,0.08)'" onmouseout="this.style.transform='translateY(0)';this.style.boxShadow='0 8px 32px rgba(11,110,90,0.12),0 2px 8px rgba(0,0,0,0.06)'">
-          <img src="IMG_0828.jpeg" alt="Kids celebrating at the SBA Color Run 2026" style="width:100%;height:100%;object-fit:cover;object-position:center 30%;display:block;" />
+          <img loading="lazy" decoding="async" src="color-run-2026-kids.jpg" alt="Kids celebrating at the SBA Color Run 2026" style="width:100%;height:100%;object-fit:cover;object-position:center 30%;display:block;" />
           <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(6,61,48,0.88) 0%,rgba(6,61,48,0.25) 45%,transparent 70%);"></div>
           <div style="position:absolute;top:14px;left:14px;background:rgba(245,166,35,0.95);backdrop-filter:blur(4px);color:#3D2000;font-family:'Nunito',sans-serif;font-weight:800;font-size:0.65rem;text-transform:uppercase;letter-spacing:0.08em;padding:4px 10px;border-radius:999px;">#SBAColorRun2026</div>
           <div style="position:absolute;bottom:0;left:0;right:0;padding:18px 18px 20px;">
@@ -2065,7 +2082,7 @@
 
         <!-- (loop copy) Tile 2 — Teacher Appreciation 2026 -->
         <a class="cs-tile" aria-hidden="true" tabindex="-1" data-dup href="blog-teacher-appreciation-2026.html" style="display:block;text-decoration:none;border-radius:20px;overflow:hidden;position:relative;aspect-ratio:4/3;flex-shrink:0;box-shadow:0 8px 32px rgba(11,110,90,0.12),0 2px 8px rgba(0,0,0,0.06);transition:transform 0.3s cubic-bezier(0.34,1.56,0.64,1),box-shadow 0.3s;" onmouseover="this.style.transform='translateY(-6px)';this.style.boxShadow='0 20px 48px rgba(11,110,90,0.20),0 4px 16px rgba(0,0,0,0.08)'" onmouseout="this.style.transform='translateY(0)';this.style.boxShadow='0 8px 32px rgba(11,110,90,0.12),0 2px 8px rgba(0,0,0,0.06)'">
-          <img src="Teacher Appreciation 2026/IMG_3530.jpg" alt="Teacher Appreciation Week 2026 — superhero coffee bar" style="width:100%;height:100%;object-fit:cover;object-position:center 30%;display:block;" />
+          <img loading="lazy" decoding="async" src="Teacher Appreciation 2026/IMG_3530.jpg" alt="Teacher Appreciation Week 2026 — superhero coffee bar" style="width:100%;height:100%;object-fit:cover;object-position:center 30%;display:block;" />
           <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(6,61,48,0.88) 0%,rgba(6,61,48,0.25) 45%,transparent 70%);"></div>
           <div style="position:absolute;top:14px;left:14px;background:rgba(245,166,35,0.95);backdrop-filter:blur(4px);color:#3D2000;font-family:'Nunito',sans-serif;font-weight:800;font-size:0.65rem;text-transform:uppercase;letter-spacing:0.08em;padding:4px 10px;border-radius:999px;">Teacher Appreciation Week</div>
           <div style="position:absolute;bottom:0;left:0;right:0;padding:18px 18px 20px;">
@@ -2076,7 +2093,7 @@
 
         <!-- (loop copy) Tile 3 — Family crossing finish -->
         <a class="cs-tile" aria-hidden="true" tabindex="-1" data-dup href="community-color-run-2026.html" style="display:block;text-decoration:none;border-radius:20px;overflow:hidden;position:relative;aspect-ratio:4/3;flex-shrink:0;box-shadow:0 8px 32px rgba(11,110,90,0.12),0 2px 8px rgba(0,0,0,0.06);transition:transform 0.3s cubic-bezier(0.34,1.56,0.64,1),box-shadow 0.3s;" onmouseover="this.style.transform='translateY(-6px)';this.style.boxShadow='0 20px 48px rgba(11,110,90,0.20),0 4px 16px rgba(0,0,0,0.08)'" onmouseout="this.style.transform='translateY(0)';this.style.boxShadow='0 8px 32px rgba(11,110,90,0.12),0 2px 8px rgba(0,0,0,0.06)'">
-          <img src="IMG_7360.jpeg" alt="Family running at the SBA Color Run 2026" style="width:100%;height:100%;object-fit:cover;object-position:center 20%;display:block;" />
+          <img loading="lazy" decoding="async" src="color-run-2026-family.jpg" alt="Family running at the SBA Color Run 2026" style="width:100%;height:100%;object-fit:cover;object-position:center 20%;display:block;" />
           <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(6,61,48,0.88) 0%,rgba(6,61,48,0.25) 45%,transparent 70%);"></div>
           <div style="position:absolute;top:14px;left:14px;background:rgba(245,166,35,0.95);backdrop-filter:blur(4px);color:#3D2000;font-family:'Nunito',sans-serif;font-weight:800;font-size:0.65rem;text-transform:uppercase;letter-spacing:0.08em;padding:4px 10px;border-radius:999px;">#SBAColorRun2026</div>
           <div style="position:absolute;bottom:0;left:0;right:0;padding:18px 18px 20px;">
@@ -2109,7 +2126,7 @@
         <!-- Infants -->
         <a href="programs-infants.html" class="program-card reveal" aria-label="Infants program — 6 weeks to 14 months" style="text-decoration:none;">
           <div style="height:240px;overflow:hidden;position:relative;border-radius:20px 20px 0 0;">
-            <img src="kid-infant-laugh.jpeg" alt="Happy infant at Smart Beginnings Academy" style="width:100%;height:100%;object-fit:cover;object-position:center center;transition:transform 0.4s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+            <img loading="lazy" decoding="async" src="kid-infant-laugh.jpeg" alt="Happy infant at Smart Beginnings Academy" style="width:100%;height:100%;object-fit:cover;object-position:center center;transition:transform 0.4s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
             <div style="position:absolute;inset:0;background:linear-gradient(to bottom,transparent 40%,rgba(21,101,192,0.75));"></div>
             <span style="position:absolute;bottom:12px;left:16px;font-family:'Nunito',sans-serif;font-weight:700;font-size:0.72rem;text-transform:uppercase;letter-spacing:0.1em;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,0.9);color:#1565C0;">6 wks – 14 mo</span>
           </div>
@@ -2124,7 +2141,7 @@
         <!-- Toddlers -->
         <a href="programs-toddlers.html" class="program-card reveal delay-1" aria-label="Toddlers program — 15 to 23 months" style="text-decoration:none;">
           <div style="height:240px;overflow:hidden;position:relative;border-radius:20px 20px 0 0;">
-            <img src="kid-toddler-play.jpeg" alt="Toddlers playing at Smart Beginnings Academy" style="width:100%;height:100%;object-fit:cover;object-position:center center;transition:transform 0.4s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+            <img loading="lazy" decoding="async" src="kid-toddler-play.jpeg" alt="Toddlers playing at Smart Beginnings Academy" style="width:100%;height:100%;object-fit:cover;object-position:center center;transition:transform 0.4s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
             <div style="position:absolute;inset:0;background:linear-gradient(to bottom,transparent 40%,rgba(180,90,0,0.65));"></div>
             <span style="position:absolute;bottom:12px;left:16px;font-family:'Nunito',sans-serif;font-weight:700;font-size:0.72rem;text-transform:uppercase;letter-spacing:0.1em;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,0.9);color:#D97706;">15 – 23 mo</span>
           </div>
@@ -2139,7 +2156,7 @@
         <!-- Twos -->
         <a href="programs-twos.html" class="program-card reveal delay-2" aria-label="Twos program — 24 to 35 months" style="text-decoration:none;">
           <div style="height:240px;overflow:hidden;position:relative;border-radius:20px 20px 0 0;">
-            <img src="kid-twos-halloween.jpeg" alt="Two-year-old at Smart Beginnings Academy" style="width:100%;height:100%;object-fit:cover;object-position:center center;transition:transform 0.4s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+            <img loading="lazy" decoding="async" src="kid-twos-halloween.jpeg" alt="Two-year-old at Smart Beginnings Academy" style="width:100%;height:100%;object-fit:cover;object-position:center center;transition:transform 0.4s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
             <div style="position:absolute;inset:0;background:linear-gradient(to bottom,transparent 40%,rgba(21,101,192,0.65));"></div>
             <span style="position:absolute;bottom:12px;left:16px;font-family:'Nunito',sans-serif;font-weight:700;font-size:0.72rem;text-transform:uppercase;letter-spacing:0.1em;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,0.9);color:#1565C0;">24 – 35 mo</span>
           </div>
@@ -2156,7 +2173,7 @@
         <!-- Pre School -->
         <a href="programs-preschool.html" class="program-card reveal" aria-label="Pre School program — 3 to 5 years" style="text-decoration:none;">
           <div style="height:240px;overflow:hidden;position:relative;border-radius:20px 20px 0 0;">
-            <img src="kid-school-snake.jpeg" alt="Preschooler at Smart Beginnings Academy" style="width:100%;height:100%;object-fit:cover;object-position:center 15%;transition:transform 0.4s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+            <img loading="lazy" decoding="async" src="kid-school-snake.jpeg" alt="Preschooler at Smart Beginnings Academy" style="width:100%;height:100%;object-fit:cover;object-position:center 15%;transition:transform 0.4s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
             <div style="position:absolute;inset:0;background:linear-gradient(to bottom,transparent 40%,rgba(59,130,246,0.65));"></div>
             <span style="position:absolute;bottom:12px;left:16px;font-family:'Nunito',sans-serif;font-weight:700;font-size:0.72rem;text-transform:uppercase;letter-spacing:0.1em;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,0.9);color:#3B82F6;">3 – 5 yrs</span>
           </div>
@@ -2171,7 +2188,7 @@
         <!-- School Age -->
         <a href="programs-school-age.html" class="program-card reveal delay-1" aria-label="School Age program — Kindergarten to 12th grade" style="text-decoration:none;">
           <div style="height:240px;overflow:hidden;position:relative;border-radius:20px 20px 0 0;">
-            <img src="kid-school-library.jpeg" alt="School age child at Smart Beginnings Academy" style="width:100%;height:100%;object-fit:cover;object-position:center 10%;transition:transform 0.4s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+            <img loading="lazy" decoding="async" src="kid-school-library.jpeg" alt="School age child at Smart Beginnings Academy" style="width:100%;height:100%;object-fit:cover;object-position:center 10%;transition:transform 0.4s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
             <div style="position:absolute;inset:0;background:linear-gradient(to bottom,transparent 40%,rgba(15,52,96,0.7));"></div>
             <span style="position:absolute;bottom:12px;left:16px;font-family:'Nunito',sans-serif;font-weight:700;font-size:0.72rem;text-transform:uppercase;letter-spacing:0.1em;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,0.9);color:#1e40af;">K – 12</span>
           </div>
@@ -2186,7 +2203,7 @@
         <!-- Summer Camp -->
         <a href="programs-summer-camp.html" class="program-card reveal delay-2" aria-label="Summer Camp program" style="text-decoration:none;">
           <div style="height:240px;overflow:hidden;position:relative;border-radius:20px 20px 0 0;">
-            <img src="kid-summer-foam.jpeg" alt="Kids at Summer Camp at Smart Beginnings Academy" style="width:100%;height:100%;object-fit:cover;object-position:center center;transition:transform 0.4s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+            <img loading="lazy" decoding="async" src="kid-summer-foam.jpeg" alt="Kids at Summer Camp at Smart Beginnings Academy" style="width:100%;height:100%;object-fit:cover;object-position:center center;transition:transform 0.4s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
             <div style="position:absolute;inset:0;background:linear-gradient(to bottom,transparent 40%,rgba(146,64,14,0.7));"></div>
             <span style="position:absolute;bottom:12px;left:16px;font-family:'Nunito',sans-serif;font-weight:700;font-size:0.72rem;text-transform:uppercase;letter-spacing:0.1em;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,0.9);color:#D97706;">June – August</span>
           </div>
@@ -2300,7 +2317,7 @@
                     <!-- Card 1: Photo update -->
                     <div style="background:white;border-radius:16px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,0.07);">
                       <div style="position:relative;height:130px;overflow:hidden;">
-                        <img src="kid-preschool-smile.jpeg" alt="Preschool child smiling" style="width:100%;height:100%;object-fit:cover;object-position:center top;" />
+                        <img loading="lazy" decoding="async" src="kid-preschool-smile.jpeg" alt="Preschool child smiling" style="width:100%;height:100%;object-fit:cover;object-position:center top;" />
                         <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.4) 0%,transparent 60%);"></div>
                         <div style="position:absolute;top:8px;right:8px;background:rgba(21,101,192,0.85);backdrop-filter:blur(4px);border-radius:999px;padding:3px 10px;font-size:0.6rem;color:white;font-weight:700;font-family:'Nunito',sans-serif;">📸 JUST NOW</div>
                       </div>
@@ -2346,7 +2363,7 @@
                     <div style="background:white;border-radius:16px;padding:12px;box-shadow:0 2px 8px rgba(0,0,0,0.07);">
                       <div style="display:flex;gap:8px;align-items:flex-start;">
                         <div style="width:28px;height:28px;border-radius:50%;overflow:hidden;flex-shrink:0;border:2px solid #1565C0;">
-                          <img src="kid-infant-laugh.jpeg" alt="child" style="width:100%;height:100%;object-fit:cover;object-position:center top;" />
+                          <img loading="lazy" decoding="async" src="kid-infant-laugh.jpeg" alt="child" style="width:100%;height:100%;object-fit:cover;object-position:center top;" />
                         </div>
                         <div style="background:#E3F0FF;border-radius:0 12px 12px 12px;padding:8px 10px;flex:1;">
                           <div style="font-family:'Nunito',sans-serif;font-size:0.7rem;font-weight:700;color:#1565C0;margin-bottom:3px;">Ms. Sarah</div>
@@ -2358,7 +2375,7 @@
                     <!-- Card 4b: Photo update — toddler play -->
                     <div style="background:white;border-radius:16px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,0.07);">
                       <div style="position:relative;height:130px;overflow:hidden;">
-                        <img src="kid-toddler-play.jpeg" alt="Toddler playing" style="width:100%;height:100%;object-fit:cover;object-position:center;" />
+                        <img loading="lazy" decoding="async" src="kid-toddler-play.jpeg" alt="Toddler playing" style="width:100%;height:100%;object-fit:cover;object-position:center;" />
                         <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.4) 0%,transparent 60%);"></div>
                         <div style="position:absolute;top:8px;right:8px;background:rgba(245,166,35,0.9);backdrop-filter:blur(4px);border-radius:999px;padding:3px 10px;font-size:0.6rem;color:white;font-weight:700;font-family:'Nunito',sans-serif;">📸 10:15 AM</div>
                       </div>
@@ -2383,7 +2400,7 @@
                     <!-- Card 6: Photo update — school age -->
                     <div style="background:white;border-radius:16px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,0.07);">
                       <div style="position:relative;height:130px;overflow:hidden;">
-                        <img src="kid-school-library.jpeg" alt="Child at library" style="width:100%;height:100%;object-fit:cover;object-position:center top;" />
+                        <img loading="lazy" decoding="async" src="kid-school-library.jpeg" alt="Child at library" style="width:100%;height:100%;object-fit:cover;object-position:center top;" />
                         <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.4) 0%,transparent 60%);"></div>
                         <div style="position:absolute;top:8px;right:8px;background:rgba(21,101,192,0.85);backdrop-filter:blur(4px);border-radius:999px;padding:3px 10px;font-size:0.6rem;color:white;font-weight:700;font-family:'Nunito',sans-serif;">📸 2:45 PM</div>
                       </div>
@@ -2396,7 +2413,7 @@
                     <!-- Duplicate set for seamless loop -->
                     <div style="background:white;border-radius:16px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,0.07);">
                       <div style="position:relative;height:130px;overflow:hidden;">
-                        <img src="kid-preschool-smile.jpeg" alt="Preschool child smiling" style="width:100%;height:100%;object-fit:cover;object-position:center top;" />
+                        <img loading="lazy" decoding="async" src="kid-preschool-smile.jpeg" alt="Preschool child smiling" style="width:100%;height:100%;object-fit:cover;object-position:center top;" />
                         <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.4) 0%,transparent 60%);"></div>
                         <div style="position:absolute;top:8px;right:8px;background:rgba(21,101,192,0.85);backdrop-filter:blur(4px);border-radius:999px;padding:3px 10px;font-size:0.6rem;color:white;font-weight:700;font-family:'Nunito',sans-serif;">📸 JUST NOW</div>
                       </div>
@@ -2410,11 +2427,11 @@
                       <div style="display:flex;align-items:center;gap:10px;"><div style="width:32px;height:32px;border-radius:10px;background:#EBF5FF;display:flex;align-items:center;justify-content:center;font-size:1rem;">😴</div><div style="flex:1;"><div style="font-family:'Nunito',sans-serif;font-size:0.78rem;font-weight:800;color:#1A1A1A;">Nap Time</div><div style="font-family:'Open Sans',sans-serif;font-size:0.65rem;color:#9CA3AF;">1:00 PM – 2:30 PM</div></div><div style="text-align:right;"><div style="font-family:'Nunito',sans-serif;font-size:0.9rem;font-weight:900;color:#3B82F6;">1h 30m</div><div style="font-size:0.6rem;color:#9CA3AF;">restful sleep</div></div></div>
                     </div>
                     <div style="background:white;border-radius:16px;padding:12px;box-shadow:0 2px 8px rgba(0,0,0,0.07);">
-                      <div style="display:flex;gap:8px;align-items:flex-start;"><div style="width:28px;height:28px;border-radius:50%;overflow:hidden;flex-shrink:0;border:2px solid #1565C0;"><img src="kid-infant-laugh.jpeg" alt="child" style="width:100%;height:100%;object-fit:cover;object-position:center top;" /></div><div style="background:#E3F0FF;border-radius:0 12px 12px 12px;padding:8px 10px;flex:1;"><div style="font-family:'Nunito',sans-serif;font-size:0.7rem;font-weight:700;color:#1565C0;margin-bottom:3px;">Ms. Sarah</div><div style="font-family:'Open Sans',sans-serif;font-size:0.68rem;color:#374151;line-height:1.5;">Emma had a wonderful day! She led circle time and helped a friend tie their shoes. 🌟</div></div></div>
+                      <div style="display:flex;gap:8px;align-items:flex-start;"><div style="width:28px;height:28px;border-radius:50%;overflow:hidden;flex-shrink:0;border:2px solid #1565C0;"><img loading="lazy" decoding="async" src="kid-infant-laugh.jpeg" alt="child" style="width:100%;height:100%;object-fit:cover;object-position:center top;" /></div><div style="background:#E3F0FF;border-radius:0 12px 12px 12px;padding:8px 10px;flex:1;"><div style="font-family:'Nunito',sans-serif;font-size:0.7rem;font-weight:700;color:#1565C0;margin-bottom:3px;">Ms. Sarah</div><div style="font-family:'Open Sans',sans-serif;font-size:0.68rem;color:#374151;line-height:1.5;">Emma had a wonderful day! She led circle time and helped a friend tie their shoes. 🌟</div></div></div>
                     </div>
                     <div style="background:white;border-radius:16px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,0.07);">
                       <div style="position:relative;height:130px;overflow:hidden;">
-                        <img src="kid-toddler-play.jpeg" alt="Toddler playing" style="width:100%;height:100%;object-fit:cover;object-position:center;" />
+                        <img loading="lazy" decoding="async" src="kid-toddler-play.jpeg" alt="Toddler playing" style="width:100%;height:100%;object-fit:cover;object-position:center;" />
                         <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.4) 0%,transparent 60%);"></div>
                         <div style="position:absolute;top:8px;right:8px;background:rgba(245,166,35,0.9);backdrop-filter:blur(4px);border-radius:999px;padding:3px 10px;font-size:0.6rem;color:white;font-weight:700;font-family:'Nunito',sans-serif;">📸 10:15 AM</div>
                       </div>
@@ -2422,7 +2439,7 @@
                     </div>
                     <div style="background:white;border-radius:16px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,0.07);">
                       <div style="position:relative;height:130px;overflow:hidden;">
-                        <img src="kid-school-library.jpeg" alt="Child at library" style="width:100%;height:100%;object-fit:cover;object-position:center top;" />
+                        <img loading="lazy" decoding="async" src="kid-school-library.jpeg" alt="Child at library" style="width:100%;height:100%;object-fit:cover;object-position:center top;" />
                         <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.4) 0%,transparent 60%);"></div>
                         <div style="position:absolute;top:8px;right:8px;background:rgba(21,101,192,0.85);backdrop-filter:blur(4px);border-radius:999px;padding:3px 10px;font-size:0.6rem;color:white;font-weight:700;font-family:'Nunito',sans-serif;">📸 2:45 PM</div>
                       </div>
@@ -2465,7 +2482,7 @@
         <p style="font-family:'Open Sans',sans-serif;font-size:1rem;color:rgba(255,255,255,0.8);line-height:1.7;max-width:480px;margin:0 auto;">As physicians and parents ourselves, every safety protocol was designed with one goal: your complete peace of mind.</p>
       </div>
 
-      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-bottom:40px;" class="md:grid-cols-4">
+      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-bottom:40px;">
         <style>@media(min-width:768px){.safety-grid{grid-template-columns:repeat(4,1fr)!important;}}
     @media (max-width: 639px) {
       footer { padding: 40px 16px 0 !important; }
@@ -2631,42 +2648,42 @@
 
         <!-- Tall left feature -->
         <div class="reveal" style="grid-row:span 2;border-radius:20px;overflow:hidden;position:relative;min-height:360px;">
-          <img src="kid-hero-window.jpeg" alt="Child looking through window at Smart Beginnings" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;transition:transform 0.5s ease;" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'">
+          <img loading="lazy" decoding="async" src="kid-hero-window.jpeg" alt="Child looking through window at Smart Beginnings" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;transition:transform 0.5s ease;" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'">
           <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.5) 0%,transparent 50%);"></div>
           <div style="position:absolute;bottom:16px;left:16px;"><span style="font-family:'Nunito',sans-serif;font-weight:700;font-size:0.78rem;color:white;background:rgba(21,101,192,0.85);padding:5px 12px;border-radius:999px;">Classroom Life</span></div>
         </div>
 
         <!-- Top middle 1 -->
         <div class="reveal delay-1" style="border-radius:20px;overflow:hidden;position:relative;min-height:172px;">
-          <img src="kid-infant-laugh.jpeg" alt="Laughing baby" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;transition:transform 0.5s ease;" onmouseover="this.style.transform='scale(1.06)'" onmouseout="this.style.transform='scale(1)'">
+          <img loading="lazy" decoding="async" src="kid-infant-laugh.jpeg" alt="Laughing baby" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;transition:transform 0.5s ease;" onmouseover="this.style.transform='scale(1.06)'" onmouseout="this.style.transform='scale(1)'">
           <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.4) 0%,transparent 60%);"></div>
           <div style="position:absolute;bottom:12px;left:12px;"><span style="font-family:'Nunito',sans-serif;font-weight:700;font-size:0.72rem;color:white;background:rgba(0,0,0,0.5);padding:4px 10px;border-radius:999px;">Infants</span></div>
         </div>
 
         <!-- Top middle 2 -->
         <div class="reveal delay-1" style="border-radius:20px;overflow:hidden;position:relative;min-height:172px;">
-          <img src="kid-preschool-smile.jpeg" alt="Smiling preschooler" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;transition:transform 0.5s ease;" onmouseover="this.style.transform='scale(1.06)'" onmouseout="this.style.transform='scale(1)'">
+          <img loading="lazy" decoding="async" src="kid-preschool-smile.jpeg" alt="Smiling preschooler" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;transition:transform 0.5s ease;" onmouseover="this.style.transform='scale(1.06)'" onmouseout="this.style.transform='scale(1)'">
           <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.4) 0%,transparent 60%);"></div>
           <div style="position:absolute;bottom:12px;left:12px;"><span style="font-family:'Nunito',sans-serif;font-weight:700;font-size:0.72rem;color:white;background:rgba(0,0,0,0.5);padding:4px 10px;border-radius:999px;">Pre School</span></div>
         </div>
 
         <!-- Top right tall -->
         <div class="reveal delay-2" style="grid-row:span 2;border-radius:20px;overflow:hidden;position:relative;min-height:360px;">
-          <img src="kid-summer-glow.jpeg" alt="Glow party at summer camp" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;transition:transform 0.5s ease;" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'">
+          <img loading="lazy" decoding="async" src="kid-summer-glow.jpeg" alt="Glow party at summer camp" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;transition:transform 0.5s ease;" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'">
           <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.55) 0%,transparent 50%);"></div>
           <div style="position:absolute;bottom:16px;left:16px;"><span style="font-family:'Nunito',sans-serif;font-weight:700;font-size:0.78rem;color:white;background:rgba(217,119,6,0.9);padding:5px 12px;border-radius:999px;">Summer Camp</span></div>
         </div>
 
         <!-- Bottom middle 1 -->
         <div class="reveal delay-2" style="border-radius:20px;overflow:hidden;position:relative;min-height:172px;">
-          <img src="kid-school-volcano.jpeg" alt="Child with science volcano project" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;transition:transform 0.5s ease;" onmouseover="this.style.transform='scale(1.06)'" onmouseout="this.style.transform='scale(1)'">
+          <img loading="lazy" decoding="async" src="kid-school-volcano.jpeg" alt="Child with science volcano project" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;transition:transform 0.5s ease;" onmouseover="this.style.transform='scale(1.06)'" onmouseout="this.style.transform='scale(1)'">
           <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.4) 0%,transparent 60%);"></div>
           <div style="position:absolute;bottom:12px;left:12px;"><span style="font-family:'Nunito',sans-serif;font-weight:700;font-size:0.72rem;color:white;background:rgba(0,0,0,0.5);padding:4px 10px;border-radius:999px;">STEM</span></div>
         </div>
 
         <!-- Bottom middle 2 -->
         <div class="reveal delay-2" style="border-radius:20px;overflow:hidden;position:relative;min-height:172px;">
-          <img src="kid-summer-bubbles.jpeg" alt="Girl laughing in foam bubbles" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;transition:transform 0.5s ease;" onmouseover="this.style.transform='scale(1.06)'" onmouseout="this.style.transform='scale(1)'">
+          <img loading="lazy" decoding="async" src="kid-summer-bubbles.jpeg" alt="Girl laughing in foam bubbles" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;transition:transform 0.5s ease;" onmouseover="this.style.transform='scale(1.06)'" onmouseout="this.style.transform='scale(1)'">
           <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.4) 0%,transparent 60%);"></div>
           <div style="position:absolute;bottom:12px;left:12px;"><span style="font-family:'Nunito',sans-serif;font-weight:700;font-size:0.72rem;color:white;background:rgba(0,0,0,0.5);padding:4px 10px;border-radius:999px;">Summer Fun</span></div>
         </div>
@@ -2676,22 +2693,22 @@
       <!-- Second row -->
       <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:12px;" id="gallery-grid-2">
         <div class="reveal" style="border-radius:20px;overflow:hidden;position:relative;min-height:180px;">
-          <img src="kid-infant-dinos.jpeg" alt="Three babies with dinosaur toys" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;transition:transform 0.5s ease;" onmouseover="this.style.transform='scale(1.06)'" onmouseout="this.style.transform='scale(1)'">
+          <img loading="lazy" decoding="async" src="kid-infant-dinos.jpeg" alt="Three babies with dinosaur toys" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;transition:transform 0.5s ease;" onmouseover="this.style.transform='scale(1.06)'" onmouseout="this.style.transform='scale(1)'">
           <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.4) 0%,transparent 60%);"></div>
           <div style="position:absolute;bottom:12px;left:12px;"><span style="font-family:'Nunito',sans-serif;font-weight:700;font-size:0.72rem;color:white;background:rgba(21,101,192,0.8);padding:4px 10px;border-radius:999px;">Infants</span></div>
         </div>
         <div class="reveal delay-1" style="border-radius:20px;overflow:hidden;position:relative;min-height:180px;">
-          <img src="kid-school-snake.jpeg" alt="Girl with snake enrichment activity" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;transition:transform 0.5s ease;" onmouseover="this.style.transform='scale(1.06)'" onmouseout="this.style.transform='scale(1)'">
+          <img loading="lazy" decoding="async" src="kid-school-snake.jpeg" alt="Girl with snake enrichment activity" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;transition:transform 0.5s ease;" onmouseover="this.style.transform='scale(1.06)'" onmouseout="this.style.transform='scale(1)'">
           <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.4) 0%,transparent 60%);"></div>
           <div style="position:absolute;bottom:12px;left:12px;"><span style="font-family:'Nunito',sans-serif;font-weight:700;font-size:0.72rem;color:white;background:rgba(0,0,0,0.5);padding:4px 10px;border-radius:999px;">Enrichment</span></div>
         </div>
         <div class="reveal delay-2" style="border-radius:20px;overflow:hidden;position:relative;min-height:180px;">
-          <img src="kid-infant-fireman.jpeg" alt="Baby in firefighter costume" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;transition:transform 0.5s ease;" onmouseover="this.style.transform='scale(1.06)'" onmouseout="this.style.transform='scale(1)'">
+          <img loading="lazy" decoding="async" src="kid-infant-fireman.jpeg" alt="Baby in firefighter costume" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;transition:transform 0.5s ease;" onmouseover="this.style.transform='scale(1.06)'" onmouseout="this.style.transform='scale(1)'">
           <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.4) 0%,transparent 60%);"></div>
           <div style="position:absolute;bottom:12px;left:12px;"><span style="font-family:'Nunito',sans-serif;font-weight:700;font-size:0.72rem;color:white;background:rgba(0,0,0,0.5);padding:4px 10px;border-radius:999px;">Dress Up Fun</span></div>
         </div>
         <div class="reveal delay-3" style="border-radius:20px;overflow:hidden;position:relative;min-height:180px;">
-          <img src="kid-school-dinocave.jpeg" alt="Child in dinosaur cave classroom" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;transition:transform 0.5s ease;" onmouseover="this.style.transform='scale(1.06)'" onmouseout="this.style.transform='scale(1)'">
+          <img loading="lazy" decoding="async" src="kid-school-dinocave.jpeg" alt="Child in dinosaur cave classroom" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;transition:transform 0.5s ease;" onmouseover="this.style.transform='scale(1.06)'" onmouseout="this.style.transform='scale(1)'">
           <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.4) 0%,transparent 60%);"></div>
           <div style="position:absolute;bottom:12px;left:12px;"><span style="font-family:'Nunito',sans-serif;font-weight:700;font-size:0.72rem;color:white;background:rgba(0,0,0,0.5);padding:4px 10px;border-radius:999px;">Imaginative Play</span></div>
         </div>
@@ -2728,7 +2745,7 @@
 
       <!-- Brand -->
       <div>
-        <a href="index.html" style="display:inline-block;margin-bottom:16px;"><img src="Logo Transparency_Shadow.png" alt="Smart Beginnings Academy" style="height:52px;width:auto;filter:brightness(0) invert(1);" /></a>
+        <a href="index.html" style="display:inline-block;margin-bottom:16px;"><img loading="lazy" decoding="async" src="logo-web.png" alt="Smart Beginnings Academy" style="height:52px;width:auto;filter:brightness(0) invert(1);" /></a>
         <p style="font-family:'Open Sans',sans-serif;font-size:0.85rem;color:rgba(255,255,255,0.55);line-height:1.72;margin:0 0 20px;">A physician-founded preschool where every child's learning journey begins with care, science, and heart.</p>
         <div style="display:flex;gap:10px;">
           <a href="#" aria-label="Facebook" style="width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;transition:background 0.2s;" onmouseover="this.style.background='#1565C0'" onmouseout="this.style.background='rgba(255,255,255,0.1)'"><svg width="15" height="15" viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
