@@ -50,13 +50,12 @@
 
     /* Nav */
     #site-header { position: fixed; top: 0; left: 0; right: 0; z-index: 50; background: transparent; transition: background 0.4s ease, backdrop-filter 0.4s ease, box-shadow 0.4s ease; }
-    /* Dark seasonal heroes (Christmas / New Year): light backing behind the logo while the header is transparent */
-    .site-logo { transition: background-color 0.4s ease, box-shadow 0.4s ease, padding 0.4s ease; border-radius: 14px; }
-    body:has(.ny-hero, .xm-hero) #site-header:not(.scrolled):not(.menu-open) .site-logo {
-      background-color: rgba(255,255,255,0.95); padding: 6px 12px;
-      box-shadow: 0 0 0 1px rgba(227,194,122,0.55), 0 10px 28px -10px rgba(227,194,122,0.55), 0 2px 10px rgba(0,0,0,0.35);
-    }
-    @media (max-width: 1023px) { body:has(.ny-hero, .xm-hero) #site-header:not(.scrolled):not(.menu-open) .site-logo { padding: 4px 9px; border-radius: 12px; } }
+    /* Seasonal logo: gold version over the dark Christmas / New Year heroes while the header is transparent.
+       Normal logo returns on scroll, in the mobile menu, and automatically when the seasonal hero ends. */
+    .site-logo-season { display: none; height: 60px; width: auto; }
+    body:has(.ny-hero, .xm-hero) #site-header:not(.scrolled):not(.menu-open) .site-logo { display: none; }
+    body:has(.ny-hero, .xm-hero) #site-header:not(.scrolled):not(.menu-open) .site-logo-season { display: block; }
+    @media (max-width: 767px) { .site-logo-season { height: 46px; } }
     #site-header.scrolled { background: rgba(255,255,255,0.92); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); box-shadow: 0 2px 24px rgba(0,0,0,0.09); }
     #site-header .nav-link { color: rgba(255,255,255,0.92); }
     #site-header .nav-link::after { background: #F5A623; }
@@ -346,6 +345,7 @@
       <!-- Logo -->
       <a href="index.html" aria-label="Smart Beginnings Academy — Home" style="flex-shrink:0;">
         <img src="logo-web.png" alt="Smart Beginnings Academy" class="site-logo" style="height:68px;width:auto;" />
+        <img src="logo-gold.png" alt="Smart Beginnings Academy" class="site-logo-season" width="480" height="192" loading="lazy" decoding="async" />
       </a>
 
       <!-- Desktop Links -->
